@@ -17,7 +17,7 @@ def percent(value):
     return None if value < 0 else float(value) * 100
 
 
-def score(annotation_path, prediction_path):
+def score(annotation_path, prediction_path, *, allow_unbounded_scores=False, class_agnostic=False):
     gt = COCO(str(annotation_path))
     gt.dataset.setdefault('info', {})
     for index, ann in enumerate(gt.dataset['annotations'], 1):
@@ -29,8 +29,9 @@ def score(annotation_path, prediction_path):
     for r in results:
         if r['image_id'] not in gt.imgs or r['category_id'] not in gt.cats:
             raise ValueError('Prediction IDs do not match the selected split/classes')
-        if not 0 <= r['score'] <= 1:
-            raise ValueError('Prediction confidence must be between 0 and 1')
+        value = r['score']
+        if not np.isfinite(value) or value < 0 or (not allow_unbounded_scores and value > 1):
+            raise ValueError('Prediction scores must be finite, nonnegative, and at most 1 unless ratios are enabled')
     output = {}
     for kind in ('bbox', 'segm'):
         if results:
@@ -47,6 +48,8 @@ def score(annotation_path, prediction_path):
             dt.createIndex()
         evaluator = COCOeval(gt, dt, kind)
         evaluator.params.imgIds = sorted(gt.imgs)
+        if class_agnostic:
+            evaluator.params.useCats = 0
         evaluator.evaluate()
         evaluator.accumulate()
         evaluator.summarize()
@@ -54,10 +57,12 @@ def score(annotation_path, prediction_path):
         per_class = {}
         # precision axes: IoU threshold, recall, category, area, max detections.
         precision = evaluator.eval['precision']
-        for index, category_id in enumerate(evaluator.params.catIds):
+        categories = [(0, 'all_waste')] if class_agnostic else [
+            (i, gt.cats[c]['name']) for i, c in enumerate(evaluator.params.catIds)]
+        for index, name in categories:
             values = precision[:, :, index, 0, -1]
             values = values[values > -1]
-            per_class[gt.cats[category_id]['name']] = float(np.mean(values) * 100) if values.size else None
+            per_class[name] = float(np.mean(values) * 100) if values.size else None
         output[kind] = {'overall': overall, 'per_class_AP': per_class}
     return {'images': len(gt.imgs), 'predictions': len(results),
             'annotations_file': str(annotation_path), 'predictions_file': str(prediction_path),

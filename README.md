@@ -480,6 +480,42 @@ Our torchvision training schedule and augmentation differ from the paper's
 Detectron2 setup, so these are matching metric definitions, not an exact
 reproduction of its training experiment.
 
+### TACO class/litter/ratio scoring on ZeroWaste
+
+Run the trained ZeroWaste checkpoint again using the three ranking methods
+from the [TACO paper](https://arxiv.org/abs/2003.06975), without retraining:
+
+```bash
+python3 -u ZeroWaste/evaluate_scores.py --device cuda
+```
+
+Defaults use `artifacts/zerowaste/maskrcnn/best_model.pth` and the official test
+split. Set `--checkpoint`, `--data`, `--split val`, or `--output` as needed.
+Results are saved to `artifacts/zerowaste/maskrcnn/score_comparison/test/`:
+`results.md`, `metrics.json`, `overall.csv`, `per_class.csv`, ground truth,
+and predictions for each scoring method. Existing nonempty output folders
+are protected; use a new `--output` for repeat runs.
+
+- Class score: predicted foreground class probability.
+- Litter score: one minus background probability.
+- Ratio score: class probability divided by background probability plus 0.0001.
+
+The script reuses the TACO evaluator's candidate protocol: foreground argmax,
+a common class-score threshold (default 0.001), and class-aware NMS ranked by
+class score. The three methods then rank the surviving candidates and select
+up to 100 detections each. Ratios can exceed 1 and are not clipped.
+Both four-class and classless (COCO `useCats=0`) box/mask AP are reported.
+Classless evaluation ignores material labels and does not rerun NMS.
+Because this argmax protocol differs from torchvision's normal all-foreground
+candidate expansion, its class-score result may differ from the earlier report.
+Compare the three methods within this report; do not treat them as TACO's
+published dataset results or repeated-run confidence intervals.
+
+For a quick execution check, use `--check-only --device cpu` (random weights,
+reduced resolution, one image, explicitly marked as a smoke check). To test
+your actual checkpoint on a small subset, use `--limit 5`; subset results
+must not be reported as full-test scores. Neither option changes the checkpoint.
+
 ## EcoDetect Model Comparison
 
 The EcoDetect runs include image-level MobileNet classifiers and a YOLOv11
