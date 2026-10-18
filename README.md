@@ -456,6 +456,30 @@ be evaluated with `--evaluate`.
 
 Dataset: https://ai.bu.edu/zerowaste/ (CC BY-NC 4.0).
 
+### ZeroWaste paper-style results after training
+
+Generate tables from the saved test predictions and best-epoch validation
+predictions, without retraining or GPU inference:
+
+```bash
+python3 ZeroWaste/report_results.py --run-dir artifacts/zerowaste/maskrcnn
+```
+
+This writes `results.md`, `results.json`, `overall.csv`, and `per_class.csv`
+under `artifacts/zerowaste/maskrcnn/paper_results/`. Use `--data` if the dataset
+is elsewhere. Scores are percentages, and unavailable values are marked N/A.
+The script uses every image in the selected official split, including images
+with no predictions. Validation uses the checkpoint chosen by validation mask AP.
+
+The [ZeroWaste paper](https://arxiv.org/pdf/2106.02740v3) reports detection AP,
+AP50, AP75, and size-specific AP in Table 2, and class-wise AP in Table 4.
+Compare the report's `bbox` rows with detection results; `segm` rows give
+instance-mask AP separately. Semantic mIoU and pixel accuracy in Table 3 are
+different metrics reported for semantic segmentation models.
+Our torchvision training schedule and augmentation differ from the paper's
+Detectron2 setup, so these are matching metric definitions, not an exact
+reproduction of its training experiment.
+
 ## EcoDetect Model Comparison
 
 The EcoDetect runs include image-level MobileNet classifiers and a YOLOv11
