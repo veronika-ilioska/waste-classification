@@ -244,6 +244,34 @@ from individual subsets. Run the training command above to start this experiment
 Its outputs are saved separately under
 `artifacts/taco/maskrcnn_all_classes_random_80_10_10_coco_metrics`.
 
+For the **all-class stratified experiment**, use the separate configuration.
+It keeps the random run's model, augmentation, 100-epoch limit, batch size 2,
+patience 5, and ten seeds (42-51), while changing the split strategy and output
+directory:
+
+```bash
+python3 -u TACO/train_taco_maskrcnn.py --config TACO/config_all_classes_stratified.yaml --device cuda
+```
+
+Run inside a GPU session on the server, for example in tmux. Outputs are saved
+under `artifacts/taco/maskrcnn_all_classes_stratified_80_10_10_coco_metrics`.
+The split is approximately 80/10/10: stratification groups images by their
+most frequent annotated class, with per-group rounding. It does not guarantee
+every category appears in every subset, especially for rare classes or
+images containing multiple classes. Ensure sufficient disk space: per-epoch
+validation predictions are retained by the current training script.
+
+After training, evaluate all three ranking scores using the **same config**:
+
+```bash
+python3 -u TACO/train_taco_maskrcnn.py --config TACO/config_all_classes_stratified.yaml --device cuda --paper-score-eval-only
+```
+
+These are new training runs; changing the split strategy on checkpoints from
+the random experiment would mix training and evaluation data. Do not point
+this configuration at the random run's output directory. Results for the
+all-class stratified experiment are pending and are not included in the table below.
+
 The previous experiments used the paper-style TACO-10 taxonomy: `Bottle`,
 `Bottle cap`, `Can`, `Cigarette`, `Cup`, `Lid`, `Other Litter`,
 `Plastic bag + wrapper`, `Pop tab`, and `Straw`. Use `--taxonomy taco10` to
@@ -367,16 +395,56 @@ three prediction-ranking scores: class score, litter score, and ratio score.
 The aggregate values are written to `paper_score_summary.json` in the selected
 output directory.
 
-| Evaluation |   Paper Mask AP | Random 80/10/10 Mask AP | Stratified 80/10/10 Mask AP | Stratified vs paper |
-|---|----------------:|---:|---:|---:|
-| Class score |    17.6 +/- 1.6 | 23.42 +/- 2.56 | **24.67 +/- 1.68** | +7.07 |
-| Litter score |    18.4 +/- 1.5 | 23.80 +/- 2.84 | **25.28 +/- 1.56** | +6.88 |
-| Ratio score |    19.4 +/- 1.5 | 24.12 +/- 2.78 | **25.57 +/- 1.69** | +6.17 |
+The comparison below separates the paper's TACO-10 benchmark, our previously
+reported TACO-10 experiments, and our all-class experiment. Values are mask
+AP@[0.50:0.95] on a 0-100 scale, not classification accuracy. Our experiments
+use ten repeated 80/10/10 splits; their `+/-` values are the reported 95%
+confidence-interval half-widths. The paper's uncertainty values are reproduced
+as published and should not be assumed to use the same calculation.
 
-Both corrected 80/10/10 protocols improve over the paper on all three
-paper-style ranking scores. The strongest repository result is the stratified
-ratio score at 25.57 AP, and the stratified split also has narrower 95%
-confidence intervals than the plain random split for these paper-style scores.
+| Scoring method | Paper: TACO-10 | Ours: TACO-10, random | Ours: TACO-10, stratified | Ours: all classes, random |
+|---|---:|---:|---:|---:|
+| Class score | 17.60 +/- 1.60 | 23.42 +/- 2.56 | 24.67 +/- 1.68 | 15.60 +/- 2.12 |
+| Litter score | 18.40 +/- 1.50 | 23.80 +/- 2.84 | 25.28 +/- 1.56 | 15.49 +/- 2.19 |
+| Ratio score | **19.40 +/- 1.50** | **24.12 +/- 2.78** | **25.57 +/- 1.69** | **16.03 +/- 2.15** |
+
+**TACO-10 comparison.** Our random-split results exceed the paper's reported
+means by 5.82, 5.40, and 4.72 AP points for class, litter, and ratio scoring,
+respectively. Our stratified results exceed them by 7.07, 6.88, and 6.17 points.
+Ratio scoring has the highest mean in each TACO-10 experiment, with our
+strongest result being 25.57 AP on stratified splits. These are comparisons of
+reported results, not controlled reproductions: training, implementation, and
+split procedures differ, particularly for the stratified experiment.
+
+**All-class comparison.** Ratio scoring also has the highest mean when retaining
+all TACO categories: 16.03 AP, versus 15.60 for class scoring and 15.49 for litter
+scoring. The gains are 0.43 and 0.54 AP points, respectively. Statistical
+significance cannot be established from these aggregate intervals alone;
+paired per-split comparisons would be needed. Unlike the TACO-10 runs, litter
+scoring is slightly below class scoring in this experiment.
+
+The all-class results evaluate a different, finer-grained classification task
+than TACO-10, including rare categories rather than merging them into ten
+groups. Their lower AP is not a like-for-like performance regression, and
+the numerical gap does not isolate the effect of the taxonomy. Categories
+absent from a test split are excluded from COCO's AP average for that split.
+
+The all-class values above were transcribed from the completed server scoring
+summary supplied on 2026-12-01, saved at
+`artifacts/taco/maskrcnn_all_classes_random_80_10_10_coco_metrics/paper_score_summary.json`.
+The TACO-10 values retain the previously documented corrected repeated-split
+results; the older four-partition artifacts described above are not their source.
+The all-class run was recovered after a disk-space interruption in split 4:
+`--resume` evaluated its saved best checkpoint rather than continuing that
+split's training from epoch 28. This recovery is part of the experiment's
+provenance.
+
+The earlier all-class standard COCO result was 17.60 +/- 2.58 mask AP
+(16.07 +/- 2.27 box AP). It is separate from this scoring comparison: the
+paper-style evaluator uses foreground argmax candidate selection and shared
+class-score NMS before ranking, whereas standard torchvision inference expands
+foreground-class candidates. Consequently, its class-score baseline is 15.60
+AP rather than 17.60 AP; compare scoring methods within the same protocol.
 
 ## ZeroWaste Mask R-CNN
 
