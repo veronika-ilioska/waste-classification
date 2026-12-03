@@ -1094,7 +1094,7 @@ def save_sample_predictions(
 ) -> None:
     model.eval()
     images, targets = next(iter(loader))
-    predictions = model([image.to(device) for image in images])
+    predictions = [predict_with_cpu_postprocess(model, image, device) for image in images]
     summary = []
     for target, prediction in zip(targets, predictions):
         keep = prediction["scores"].detach().cpu() >= score_threshold
@@ -1421,6 +1421,31 @@ def collect_paper_score_predictions(
 
 
 @torch.no_grad()
+def predict_with_cpu_postprocess(
+    model: torch.nn.Module, image: torch.Tensor, device: torch.device,
+) -> dict[str, torch.Tensor]:
+    """Run one image on the GPU, but expand full-resolution masks on the CPU."""
+    if model.training:
+        raise ValueError("CPU prediction postprocessing requires model.eval().")
+    original_postprocess = model.transform.postprocess
+
+    def cpu_postprocess(results, image_shapes, original_image_sizes):
+        cpu_results = [
+            {key: value.cpu() if isinstance(value, torch.Tensor) else value
+             for key, value in prediction.items()}
+            for prediction in results
+        ]
+        return original_postprocess(cpu_results, image_shapes, original_image_sizes)
+
+    # Restore the method even if inference fails. Training is never patched.
+    model.transform.postprocess = cpu_postprocess
+    try:
+        return model([image.to(device)])[0]
+    finally:
+        model.transform.postprocess = original_postprocess
+
+
+@torch.no_grad()
 def collect_coco_predictions(
     model: torch.nn.Module,
     loader: DataLoader,
@@ -1430,10 +1455,11 @@ def collect_coco_predictions(
     model.eval()
     results = []
     for images, targets in loader:
-        predictions = model([image.to(device) for image in images])
-        for target, prediction in zip(targets, predictions):
+        for image, target in zip(images, targets):
+            prediction = predict_with_cpu_postprocess(model, image, device)
             image_id = int(target["image_id"].item())
             results.extend(prediction_to_coco_results(prediction, image_id, score_threshold))
+            del prediction
     return results
 
 

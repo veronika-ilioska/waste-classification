@@ -272,6 +272,21 @@ the random experiment would mix training and evaluation data. Do not point
 this configuration at the random run's output directory. Results for the
 all-class stratified experiment are pending and are not included in the table below.
 
+### TACO validation GPU memory
+
+Standard COCO evaluation and saved sample predictions run inference one image
+at a time. Boxes and low-resolution mask probabilities are moved to CPU before
+torchvision expands masks to the original image size. This reduces GPU memory
+required for large TACO images without lowering resolution, detection counts,
+or changing the training batch size. Full-size masks still require host RAM.
+The separate paper-score evaluator is not changed by this adjustment.
+
+If a shared GPU is nearly full, inspect `nvidia-smi` and use an available GPU
+according to the server's allocation rules. Do not stop another user's process.
+The current `--resume` option evaluates a saved best checkpoint; it does not
+restore interrupted training's optimizer, scheduler, or epoch. Restart a scratch
+experiment in a new output directory if a complete training run is needed.
+
 ### TACO-10 stratified training from scratch
 
 This experiment starts Mask R-CNN ResNet-50/FPN from random initialization,
@@ -558,6 +573,41 @@ choose a new output folder to restart. A completed best checkpoint can still
 be evaluated with `--evaluate`.
 
 Dataset: https://ai.bu.edu/zerowaste/ (CC BY-NC 4.0).
+
+### ZeroWaste training from scratch
+
+To train the entire Mask R-CNN ResNet-50/FPN from random initialization,
+including the backbone, run:
+
+```bash
+python3 -u ZeroWaste/train_maskrcnn.py --from-scratch --device cuda --epochs 30 --batch-size 2
+```
+
+No COCO, ImageNet, TACO, or previous ZeroWaste weights are loaded. This retains
+the official 3,002/572/929 train/validation/test split and four foreground
+classes plus background; it does not create TACO-style repeated splits.
+Defaults match the existing ZeroWaste training settings, including patience 7.
+Scratch training may converge more slowly, so this is a comparison under the
+same training budget rather than an optimized scratch-training recipe.
+
+With `--from-scratch`, the default output is
+`artifacts/zerowaste/maskrcnn_scratch`; the original pretrained run is preserved.
+An explicit `--output` overrides that destination. The saved `config.json`
+records the initialization flag. Check disk space before training, since
+validation predictions are saved every epoch.
+
+After training, generate the standard report and the three-score comparison:
+
+```bash
+python3 ZeroWaste/report_results.py --run-dir artifacts/zerowaste/maskrcnn_scratch
+python3 -u ZeroWaste/evaluate_scores.py --device cuda --checkpoint artifacts/zerowaste/maskrcnn_scratch/best_model.pth
+```
+
+The scoring report is saved to
+`artifacts/zerowaste/maskrcnn_scratch/score_comparison/test/results.md`.
+Evaluation loads the trained scratch checkpoint; do not reinitialize the model
+when measuring its results. Compare it with the pretrained run using the same
+evaluation protocol. Scratch results are pending.
 
 ### ZeroWaste paper-style results after training
 
