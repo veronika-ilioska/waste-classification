@@ -272,6 +272,41 @@ the random experiment would mix training and evaluation data. Do not point
 this configuration at the random run's output directory. Results for the
 all-class stratified experiment are pending and are not included in the table below.
 
+### TACO-10 stratified training from scratch
+
+This experiment starts Mask R-CNN ResNet-50/FPN from random initialization,
+including the backbone. It loads neither a TACO checkpoint nor COCO/ImageNet
+weights: the configuration disables pretraining and the model builder passes
+`weights=None` and `weights_backbone=None`.
+
+```bash
+python3 -u TACO/train_taco_maskrcnn.py --config TACO/config_taco10_stratified_scratch.yaml --device cuda
+```
+
+The configuration uses ten grouped foreground classes plus background, ten
+dominant-class-stratified repeated splits (seeds 42-51), approximately 80/10/10
+train/validation/test proportions, batch size 2, and up to 100 epochs with
+patience 5. Other training and augmentation settings match the current base
+configuration. Outputs are isolated in
+`artifacts/taco/maskrcnn_taco10_stratified_scratch_80_10_10_coco_metrics`.
+Use a fresh output directory for a new experiment, and check server disk space
+before starting. Do not use `--resume` to initialize this experiment from an
+existing pretrained run.
+
+After training, evaluate the three ranking scores:
+
+```bash
+python3 -u TACO/train_taco_maskrcnn.py --config TACO/config_taco10_stratified_scratch.yaml --device cuda --paper-score-eval-only
+```
+
+This evaluates the newly trained scratch checkpoints. For a pretraining
+comparison, verify identical image split manifests and training settings against
+the pretrained TACO-10 stratified run. Random initialization can converge more
+slowly, and patience 5 may stop it early; this configuration measures performance
+under the current training budget rather than the best possible scratch result.
+The earlier standard training configuration initializes from COCO, not from
+an already TACO-trained checkpoint. Scratch results are pending.
+
 The previous experiments used the paper-style TACO-10 taxonomy: `Bottle`,
 `Bottle cap`, `Can`, `Cigarette`, `Cup`, `Lid`, `Other Litter`,
 `Plastic bag + wrapper`, `Pop tab`, and `Straw`. Use `--taxonomy taco10` to
