@@ -152,7 +152,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=Path('datasets/ZeroWaste/splits_final_deblurred'))
     parser.add_argument('--archive', type=Path, help='Extract downloaded ZIP into --data parent first')
-    parser.add_argument('--output', type=Path, default=Path('artifacts/zerowaste/maskrcnn'))
+    parser.add_argument('--output', type=Path, help='Default: artifacts/zerowaste/maskrcnn (or maskrcnn_scratch with --from-scratch)')
+    parser.add_argument('--from-scratch', action='store_true', help='Random initialization of the entire model, including the backbone; no pretrained weights')
     parser.add_argument('--epochs', type=int, default=30)
     parser.add_argument('--batch-size', type=int, default=2)
     parser.add_argument('--workers', type=int, default=0)
@@ -162,6 +163,10 @@ def main():
     parser.add_argument('--check-only', action='store_true', help='One training step and validation inference, no pretrained download')
     parser.add_argument('--evaluate', type=Path, help='Evaluate a saved checkpoint on the official test split')
     args = parser.parse_args()
+    if args.output is None:
+        args.output = Path('artifacts/zerowaste/maskrcnn_scratch' if args.from_scratch else 'artifacts/zerowaste/maskrcnn')
+    if args.from_scratch and args.evaluate:
+        parser.error('--from-scratch is a training option; use --evaluate alone to load a saved checkpoint')
     if args.epochs < 1 or args.batch_size < 1:
         parser.error('Epochs and batch size must be positive')
     random.seed(42)
@@ -178,7 +183,7 @@ def main():
         parser.error('Full training needs a GPU for practical runtime. Run this script in a GPU allocation on cuda4 with CUDA-enabled PyTorch; --check-only works on CPU.')
     if not args.check_only and not args.evaluate and (args.output / 'best_model.pth').exists():
         parser.error('Output already contains a checkpoint. Choose a new --output directory.')
-    model = build_model(not args.check_only and not args.evaluate,
+    model = build_model(not args.from_scratch and not args.check_only and not args.evaluate,
                         min_size=128 if args.check_only else 800).to(device)
     if args.evaluate:
         model.load_state_dict(torch.load(args.evaluate, map_location=device, weights_only=True))
