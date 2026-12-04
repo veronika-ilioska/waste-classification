@@ -103,12 +103,31 @@ def build_model(pretrained=True, min_size=800):
 
 
 @torch.inference_mode()
+def predict_with_cpu_postprocess(model, image, device):
+    """Keep full-resolution mask expansion off the GPU during evaluation."""
+    if model.training:
+        raise ValueError('Prediction requires model.eval().')
+    original_postprocess = model.transform.postprocess
+
+    def cpu_postprocess(results, image_shapes, original_image_sizes):
+        cpu_results = [{key: value.cpu() if isinstance(value, torch.Tensor) else value
+                        for key, value in prediction.items()} for prediction in results]
+        return original_postprocess(cpu_results, image_shapes, original_image_sizes)
+
+    model.transform.postprocess = cpu_postprocess
+    try:
+        return model([image.to(device)])[0]
+    finally:
+        model.transform.postprocess = original_postprocess
+
+
+@torch.inference_mode()
 def evaluate(model, dataset, device, output):
     model.eval()
     results = []
     for index in range(len(dataset)):
         image, target = dataset[index]
-        pred = model([image.to(device)])[0]
+        pred = predict_with_cpu_postprocess(model, image, device)
         for box, label, score, mask in zip(pred['boxes'].cpu(), pred['labels'].cpu(),
                                          pred['scores'].cpu(), pred['masks'].cpu()):
             binary = (mask[0].numpy() >= 0.5).astype(np.uint8)
@@ -202,7 +221,7 @@ def main():
         optimizer.step()
         model.eval()
         with torch.inference_mode():
-            pred = model([datasets['val'][0][0].to(device)])[0]
+            pred = predict_with_cpu_postprocess(model, datasets['val'][0][0], device)
         print('PASS: real mask targets, five training losses, backward/optimizer step, validation inference', flush=True)
         print({k: float(v.detach()) for k, v in losses.items()})
         print({k: list(v.shape) for k, v in pred.items()})
@@ -230,6 +249,8 @@ def main():
             total += float(loss.detach())
             if step % 50 == 0:
                 print(f'Epoch {epoch}, batch {step}/{len(loader)}, loss {total/step:.4f}', flush=True)
+        optimizer.zero_grad(set_to_none=True)
+        del images, targets, losses, loss
         metrics = evaluate(model, datasets['val'], device, args.output / 'validation' / f'epoch_{epoch:03d}')
         ap = metrics['segm']['AP']
         history.append(dict(epoch=epoch, loss=total/len(loader), validation_mask_AP=ap))

@@ -574,6 +574,13 @@ be evaluated with `--evaluate`.
 
 Dataset: https://ai.bu.edu/zerowaste/ (CC BY-NC 4.0).
 
+ZeroWaste standard validation/test inference expands full-resolution masks on
+the CPU to reduce GPU memory use. Training gradients and the final training
+batch are released before validation. This preserves image resolution and
+detection limits, but requires sufficient host RAM and does not guarantee
+inference will fit on an otherwise full shared GPU. The separate three-score
+evaluator is not changed by this adjustment.
+
 ### ZeroWaste training from scratch
 
 To train the entire Mask R-CNN ResNet-50/FPN from random initialization,
