@@ -272,6 +272,34 @@ the random experiment would mix training and evaluation data. Do not point
 this configuration at the random run's output directory. Results for the
 all-class stratified experiment are pending and are not included in the table below.
 
+### Recover interrupted TACO training
+
+Use `--resume-training` with the same configuration and output directory:
+
+```bash
+python3 -u TACO/train_taco_maskrcnn.py --config TACO/config_all_classes_stratified.yaml --device cuda --resume-training
+```
+
+Completed splits are skipped. If `last_training.pth` exists, the script restores
+model, optimizer, scheduler, early-stopping history, and RNG states from the
+last completed epoch; a partially completed epoch must be repeated. Matching
+settings and split IDs are checked. GPU nondeterminism and worker behavior can
+still prevent bit-for-bit reproduction.
+
+For older runs with only `best_model.pth`, the flag recovers those weights but
+restarts the optimizer, schedule, and epoch numbering. It re-evaluates the
+starting checkpoint on validation, preserves a `recovery_initial_weights.pth`
+backup, records the recovery in `recovery.json`, and places new validation
+outputs in a separate folder. The configured epoch limit is the maximum number
+of additional recovery epochs, subject to early stopping. This is not exact
+continuation from the interrupted epoch and should be disclosed in results.
+
+New training runs save one latest full checkpoint per split through a temporary
+file and atomic replacement. Allow disk space for the checkpoint, a temporary
+replacement, and validation outputs. Load only your own trusted full training
+checkpoints. The older `--resume` flag remains evaluation-only for saved split
+weights; it does not continue their training.
+
 ### TACO validation GPU memory
 
 Standard COCO evaluation and saved sample predictions run inference one image
@@ -283,9 +311,9 @@ The separate paper-score evaluator is not changed by this adjustment.
 
 If a shared GPU is nearly full, inspect `nvidia-smi` and use an available GPU
 according to the server's allocation rules. Do not stop another user's process.
-The current `--resume` option evaluates a saved best checkpoint; it does not
-restore interrupted training's optimizer, scheduler, or epoch. Restart a scratch
-experiment in a new output directory if a complete training run is needed.
+The `--resume` option evaluates a saved best checkpoint; use `--resume-training`
+to continue training. Legacy weights-only recovery restarts the optimizer and
+schedule; new full checkpoints restore state from the last completed epoch.
 
 ### TACO-10 stratified training from scratch
 

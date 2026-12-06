@@ -316,6 +316,8 @@ def parse_args(config: Config, config_path: Path) -> argparse.Namespace:
             "evaluating saved checkpoints without metrics, and training missing splits."
         ),
     )
+    parser.add_argument("--resume-training", action="store_true",
+                        help="Skip completed splits; restore last training state, or recover legacy best weights with a fresh optimizer.")
     parser.add_argument("--no-pretrained", action="store_true")
     parser.add_argument("--check-only", action="store_true")
     return parser.parse_args()
@@ -2017,7 +2019,7 @@ def run_training_split(
 
     model = build_model(
         num_classes=len(class_names),
-        pretrained=config.pretrained and not args.no_pretrained,
+        pretrained=config.pretrained and not args.no_pretrained and not (args.resume_training and ((output_dir / "last_training.pth").is_file() or (output_dir / args.checkpoint_name).is_file())),
         weights_name=config.weights,
     ).to(device)
 
@@ -2074,7 +2076,70 @@ def run_training_split(
     best_val_loss = math.inf
     patience_counter = 0
 
-    for epoch in range(1, args.epochs + 1):
+    from training_recovery import atomic_save, capture_rng, restore_rng
+    state_path = output_dir / "last_training.pth"
+    signature = {
+        "classes": class_names,
+        "train_ids": [int(r["id"]) for r in train_records],
+        "val_ids": [int(r["id"]) for r in val_records],
+        "test_ids": [int(r["id"]) for r in test_records],
+        "epochs": args.epochs, "batch_size": args.batch_size,
+        "learning_rate": args.learning_rate, "patience": args.patience,
+        "config": repr(config),
+    }
+    start_epoch = 1
+    validation_root = output_dir / "validation_metrics"
+    stopped = False
+    if args.resume_training and state_path.is_file():
+        # This file is produced by this script and contains Python/NumPy RNG state.
+        state = torch.load(state_path, map_location="cpu", weights_only=False)
+        if state["signature"] != signature:
+            raise ValueError("Training settings or split IDs changed; refusing to resume this checkpoint.")
+        model.load_state_dict(state["model"])
+        optimizer.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
+        history = state["history"]
+        best_val_ap, best_val_loss = state["best_val_ap"], state["best_val_loss"]
+        patience_counter = state["patience_counter"]
+        validation_root = Path(state["validation_root"])
+        start_epoch = state["epoch"] + 1
+        stopped = state["stopped"]
+        restore_rng(state["rng"])
+        print(f"{split_name}: restored training state; next epoch {start_epoch}", flush=True)
+        del state
+    elif args.resume_training and (output_dir / args.checkpoint_name).is_file():
+        source = output_dir / args.checkpoint_name
+        model.load_state_dict(torch.load(source, map_location=device, weights_only=True))
+        backup = output_dir / "recovery_initial_weights.pth"
+        if not backup.exists():
+            atomic_save(model.state_dict(), backup)
+        from datetime import datetime
+        validation_root = output_dir / ("recovery_validation_" + datetime.now().strftime("%Y%m%d_%H%M%S"))
+        best_val_loss = evaluate_loss(model, val_loader, device)
+        initial = evaluate_coco_metrics(
+            model, val_loader, val_records, annotations_by_image, raw_id_to_label,
+            class_names, validation_root / "initial", device, args.evaluation_score_threshold,
+            file_prefix="coco_val", metrics_filename="coco_val_metrics.json")
+        best_val_ap = initial["segm"]["AP"]
+        atomic_save(model.state_dict(), output_dir / "best_model.pth")
+        (output_dir / "recovery.json").write_text(json.dumps({
+            "mode": "legacy_weights_only", "source": str(source),
+            "initial_validation_mask_ap": best_val_ap,
+            "note": "Optimizer/scheduler reset. Epoch numbering restarts; not an exact continuation."
+        }, indent=2))
+        print(f"{split_name}: recovered best weights; fresh optimizer/schedule, up to {args.epochs} additional epochs", flush=True)
+
+    def save_training_state(epoch, stopped):
+        atomic_save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                     "scheduler": scheduler.state_dict(), "history": history,
+                     "best_val_ap": best_val_ap, "best_val_loss": best_val_loss,
+                     "patience_counter": patience_counter, "epoch": epoch,
+                     "stopped": stopped, "signature": signature,
+                     "validation_root": str(validation_root), "rng": capture_rng()}, state_path)
+
+    if args.resume_training and not state_path.exists():
+        save_training_state(0, False)
+    for epoch in range(start_epoch, args.epochs + 1) if not stopped else []:
         current_lr = optimizer.param_groups[0]["lr"]
         train_loss = train_one_epoch(model, train_loader, optimizer, device, epoch)
         val_loss = evaluate_loss(model, val_loader, device)
@@ -2085,7 +2150,7 @@ def run_training_split(
             annotations_by_image,
             raw_id_to_label,
             class_names,
-            output_dir / "validation_metrics" / f"epoch_{epoch:03d}",
+            validation_root / f"epoch_{epoch:03d}",
             device,
             args.evaluation_score_threshold,
             file_prefix="coco_val",
@@ -2106,13 +2171,16 @@ def run_training_split(
             best_val_ap = val_mask_ap
             best_val_loss = val_loss
             patience_counter = 0
-            torch.save(model.state_dict(), output_dir / "best_model.pth")
+            atomic_save(model.state_dict(), output_dir / "best_model.pth")
         else:
             patience_counter += 1
-            if 0 < args.patience <= patience_counter:
-                print(f"{split_name} early stopping after {epoch} epochs.")
-                break
+        stopped = 0 < args.patience <= patience_counter
         scheduler.step()
+        save_training_state(epoch, stopped)
+        (output_dir / "history.json").write_text(json.dumps(history, indent=2))
+        if stopped:
+            print(f"{split_name} early stopping after {epoch} epochs.")
+            break
 
     if (output_dir / "best_model.pth").is_file():
         model.load_state_dict(torch.load(output_dir / "best_model.pth", map_location=device))
@@ -2222,11 +2290,11 @@ def run_cross_validation(
                 split_name=f"split {split_index + 1}",
             )
         else:
-            completed_summary = load_completed_coco_split(split_output_dir) if args.resume else None
+            completed_summary = load_completed_coco_split(split_output_dir) if (args.resume or args.resume_training) else None
             if completed_summary is not None:
                 print(f"split {split_index + 1} already has COCO metrics; skipping.")
                 summary = completed_summary
-            elif args.resume and (split_output_dir / args.checkpoint_name).is_file() and not args.check_only:
+            elif args.resume and not args.resume_training and (split_output_dir / args.checkpoint_name).is_file() and not args.check_only:
                 summary = run_coco_checkpoint_evaluation_split(
                     args,
                     config,
