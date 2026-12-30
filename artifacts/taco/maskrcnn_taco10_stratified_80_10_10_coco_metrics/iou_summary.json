@@ -1,0 +1,2170 @@
+{
+  "splits": {
+    "split1": {
+      "score_threshold": 0.5,
+      "match_iou_threshold": 0.5,
+      "mask_probability_threshold": 0.5,
+      "matching": "same-class, descending confidence, one-to-one; crowd/ignored GT excluded",
+      "segm": {
+        "overall": {
+          "matched_mean_iou": 0.8447492181245658,
+          "gt_mean_iou": 0.37378283987812644,
+          "recall_at_iou50": 0.4424778761061947,
+          "precision_at_iou50": 0.43383947939262474,
+          "matched_objects": 200,
+          "ground_truth_objects": 452,
+          "predicted_objects": 461
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8753753857475225,
+            "gt_mean_iou": 0.7041062885360507,
+            "recall_at_iou50": 0.8043478260869565,
+            "precision_at_iou50": 0.6491228070175439,
+            "matched_objects": 37,
+            "ground_truth_objects": 46,
+            "predicted_objects": 57
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8130951186906319,
+            "gt_mean_iou": 0.4196619967435519,
+            "recall_at_iou50": 0.5161290322580645,
+            "precision_at_iou50": 0.48484848484848486,
+            "matched_objects": 16,
+            "ground_truth_objects": 31,
+            "predicted_objects": 33
+          },
+          "Can": {
+            "matched_mean_iou": 0.8839923242259093,
+            "gt_mean_iou": 0.5893282161506063,
+            "recall_at_iou50": 0.6666666666666666,
+            "precision_at_iou50": 0.7647058823529411,
+            "matched_objects": 26,
+            "ground_truth_objects": 39,
+            "predicted_objects": 34
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7344697585479039,
+            "gt_mean_iou": 0.2720258364992237,
+            "recall_at_iou50": 0.37037037037037035,
+            "precision_at_iou50": 0.40816326530612246,
+            "matched_objects": 20,
+            "ground_truth_objects": 54,
+            "predicted_objects": 49
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8437948892175292,
+            "gt_mean_iou": 0.35528205861790707,
+            "recall_at_iou50": 0.42105263157894735,
+            "precision_at_iou50": 0.7272727272727273,
+            "matched_objects": 8,
+            "ground_truth_objects": 19,
+            "predicted_objects": 11
+          },
+          "Lid": {
+            "matched_mean_iou": 0.9449016553590535,
+            "gt_mean_iou": 0.1889803310718107,
+            "recall_at_iou50": 0.2,
+            "precision_at_iou50": 0.3333333333333333,
+            "matched_objects": 2,
+            "ground_truth_objects": 10,
+            "predicted_objects": 6
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8431331304191937,
+            "gt_mean_iou": 0.2706353258135684,
+            "recall_at_iou50": 0.32098765432098764,
+            "precision_at_iou50": 0.32298136645962733,
+            "matched_objects": 52,
+            "ground_truth_objects": 162,
+            "predicted_objects": 161
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8629589569573917,
+            "gt_mean_iou": 0.4646702075924416,
+            "recall_at_iou50": 0.5384615384615384,
+            "precision_at_iou50": 0.3804347826086957,
+            "matched_objects": 35,
+            "ground_truth_objects": 65,
+            "predicted_objects": 92
+          },
+          "Pop tab": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 11,
+            "predicted_objects": 7
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7978970381519656,
+            "gt_mean_iou": 0.21277254350719085,
+            "recall_at_iou50": 0.26666666666666666,
+            "precision_at_iou50": 0.36363636363636365,
+            "matched_objects": 4,
+            "ground_truth_objects": 15,
+            "predicted_objects": 11
+          }
+        }
+      },
+      "bbox": {
+        "overall": {
+          "matched_mean_iou": 0.8467821071339947,
+          "gt_mean_iou": 0.3709355248064844,
+          "recall_at_iou50": 0.43805309734513276,
+          "precision_at_iou50": 0.42950108459869846,
+          "matched_objects": 198,
+          "ground_truth_objects": 452,
+          "predicted_objects": 461
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8604923915219886,
+            "gt_mean_iou": 0.6734288281476434,
+            "recall_at_iou50": 0.782608695652174,
+            "precision_at_iou50": 0.631578947368421,
+            "matched_objects": 36,
+            "ground_truth_objects": 46,
+            "predicted_objects": 57
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8265560596634111,
+            "gt_mean_iou": 0.4266095791811154,
+            "recall_at_iou50": 0.5161290322580645,
+            "precision_at_iou50": 0.48484848484848486,
+            "matched_objects": 16,
+            "ground_truth_objects": 31,
+            "predicted_objects": 33
+          },
+          "Can": {
+            "matched_mean_iou": 0.8603517576894734,
+            "gt_mean_iou": 0.5735678384596488,
+            "recall_at_iou50": 0.6666666666666666,
+            "precision_at_iou50": 0.7647058823529411,
+            "matched_objects": 26,
+            "ground_truth_objects": 39,
+            "predicted_objects": 34
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7727984704500973,
+            "gt_mean_iou": 0.2862216557222582,
+            "recall_at_iou50": 0.37037037037037035,
+            "precision_at_iou50": 0.40816326530612246,
+            "matched_objects": 20,
+            "ground_truth_objects": 54,
+            "predicted_objects": 49
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8427411585630309,
+            "gt_mean_iou": 0.3548383825528551,
+            "recall_at_iou50": 0.42105263157894735,
+            "precision_at_iou50": 0.7272727272727273,
+            "matched_objects": 8,
+            "ground_truth_objects": 19,
+            "predicted_objects": 11
+          },
+          "Lid": {
+            "matched_mean_iou": 0.9116997449672409,
+            "gt_mean_iou": 0.1823399489934482,
+            "recall_at_iou50": 0.2,
+            "precision_at_iou50": 0.3333333333333333,
+            "matched_objects": 2,
+            "ground_truth_objects": 10,
+            "predicted_objects": 6
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.859032282682401,
+            "gt_mean_iou": 0.2704360889926077,
+            "recall_at_iou50": 0.3148148148148148,
+            "precision_at_iou50": 0.3167701863354037,
+            "matched_objects": 51,
+            "ground_truth_objects": 162,
+            "predicted_objects": 161
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8576509393452394,
+            "gt_mean_iou": 0.46181204426282124,
+            "recall_at_iou50": 0.5384615384615384,
+            "precision_at_iou50": 0.3804347826086957,
+            "matched_objects": 35,
+            "ground_truth_objects": 65,
+            "predicted_objects": 92
+          },
+          "Pop tab": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 11,
+            "predicted_objects": 7
+          },
+          "Straw": {
+            "matched_mean_iou": 0.8103402504679948,
+            "gt_mean_iou": 0.21609073345813198,
+            "recall_at_iou50": 0.26666666666666666,
+            "precision_at_iou50": 0.36363636363636365,
+            "matched_objects": 4,
+            "ground_truth_objects": 15,
+            "predicted_objects": 11
+          }
+        }
+      }
+    },
+    "split10": {
+      "score_threshold": 0.5,
+      "match_iou_threshold": 0.5,
+      "mask_probability_threshold": 0.5,
+      "matching": "same-class, descending confidence, one-to-one; crowd/ignored GT excluded",
+      "segm": {
+        "overall": {
+          "matched_mean_iou": 0.8702004322851407,
+          "gt_mean_iou": 0.3442551160688468,
+          "recall_at_iou50": 0.3956043956043956,
+          "precision_at_iou50": 0.4918032786885246,
+          "matched_objects": 180,
+          "ground_truth_objects": 455,
+          "predicted_objects": 366
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.9139930802570868,
+            "gt_mean_iou": 0.5951582848185681,
+            "recall_at_iou50": 0.6511627906976745,
+            "precision_at_iou50": 0.7368421052631579,
+            "matched_objects": 28,
+            "ground_truth_objects": 43,
+            "predicted_objects": 38
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.833088097648849,
+            "gt_mean_iou": 0.5664999064012173,
+            "recall_at_iou50": 0.68,
+            "precision_at_iou50": 0.4722222222222222,
+            "matched_objects": 17,
+            "ground_truth_objects": 25,
+            "predicted_objects": 36
+          },
+          "Can": {
+            "matched_mean_iou": 0.9112416051348019,
+            "gt_mean_iou": 0.6234810982501277,
+            "recall_at_iou50": 0.6842105263157895,
+            "precision_at_iou50": 0.41935483870967744,
+            "matched_objects": 13,
+            "ground_truth_objects": 19,
+            "predicted_objects": 31
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7492771003959535,
+            "gt_mean_iou": 0.1287820016305545,
+            "recall_at_iou50": 0.171875,
+            "precision_at_iou50": 0.3793103448275862,
+            "matched_objects": 11,
+            "ground_truth_objects": 64,
+            "predicted_objects": 29
+          },
+          "Cup": {
+            "matched_mean_iou": 0.9003702238597533,
+            "gt_mean_iou": 0.45018511192987654,
+            "recall_at_iou50": 0.5,
+            "precision_at_iou50": 0.7857142857142857,
+            "matched_objects": 11,
+            "ground_truth_objects": 22,
+            "predicted_objects": 14
+          },
+          "Lid": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 6,
+            "predicted_objects": 2
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.862538088726556,
+            "gt_mean_iou": 0.28584111079891683,
+            "recall_at_iou50": 0.3313953488372093,
+            "precision_at_iou50": 0.475,
+            "matched_objects": 57,
+            "ground_truth_objects": 172,
+            "predicted_objects": 120
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8891160821693003,
+            "gt_mean_iou": 0.39516270318635566,
+            "recall_at_iou50": 0.4444444444444444,
+            "precision_at_iou50": 0.5970149253731343,
+            "matched_objects": 40,
+            "ground_truth_objects": 90,
+            "predicted_objects": 67
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.6528294769241783,
+            "gt_mean_iou": 0.2611317907696713,
+            "recall_at_iou50": 0.4,
+            "precision_at_iou50": 0.11764705882352941,
+            "matched_objects": 2,
+            "ground_truth_objects": 5,
+            "predicted_objects": 17
+          },
+          "Straw": {
+            "matched_mean_iou": 0.8545391724971927,
+            "gt_mean_iou": 0.09494879694413252,
+            "recall_at_iou50": 0.1111111111111111,
+            "precision_at_iou50": 0.08333333333333333,
+            "matched_objects": 1,
+            "ground_truth_objects": 9,
+            "predicted_objects": 12
+          }
+        }
+      },
+      "bbox": {
+        "overall": {
+          "matched_mean_iou": 0.8618238021773001,
+          "gt_mean_iou": 0.3466236391174636,
+          "recall_at_iou50": 0.4021978021978022,
+          "precision_at_iou50": 0.5,
+          "matched_objects": 183,
+          "ground_truth_objects": 455,
+          "predicted_objects": 366
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8966108165273884,
+            "gt_mean_iou": 0.5838396014596947,
+            "recall_at_iou50": 0.6511627906976745,
+            "precision_at_iou50": 0.7368421052631579,
+            "matched_objects": 28,
+            "ground_truth_objects": 43,
+            "predicted_objects": 38
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8430774763975474,
+            "gt_mean_iou": 0.6070157830062342,
+            "recall_at_iou50": 0.72,
+            "precision_at_iou50": 0.5,
+            "matched_objects": 18,
+            "ground_truth_objects": 25,
+            "predicted_objects": 36
+          },
+          "Can": {
+            "matched_mean_iou": 0.8548484348229608,
+            "gt_mean_iou": 0.5848962975104467,
+            "recall_at_iou50": 0.6842105263157895,
+            "precision_at_iou50": 0.41935483870967744,
+            "matched_objects": 13,
+            "ground_truth_objects": 19,
+            "predicted_objects": 31
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7918732920260818,
+            "gt_mean_iou": 0.1361032220669828,
+            "recall_at_iou50": 0.171875,
+            "precision_at_iou50": 0.3793103448275862,
+            "matched_objects": 11,
+            "ground_truth_objects": 64,
+            "predicted_objects": 29
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8914948038522875,
+            "gt_mean_iou": 0.4457474019261438,
+            "recall_at_iou50": 0.5,
+            "precision_at_iou50": 0.7857142857142857,
+            "matched_objects": 11,
+            "ground_truth_objects": 22,
+            "predicted_objects": 14
+          },
+          "Lid": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 6,
+            "predicted_objects": 2
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8642972357013998,
+            "gt_mean_iou": 0.2864240839243011,
+            "recall_at_iou50": 0.3313953488372093,
+            "precision_at_iou50": 0.475,
+            "matched_objects": 57,
+            "ground_truth_objects": 172,
+            "predicted_objects": 120
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8774681545276829,
+            "gt_mean_iou": 0.38998584645674794,
+            "recall_at_iou50": 0.4444444444444444,
+            "precision_at_iou50": 0.5970149253731343,
+            "matched_objects": 40,
+            "ground_truth_objects": 90,
+            "predicted_objects": 67
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.5655166064270116,
+            "gt_mean_iou": 0.22620664257080464,
+            "recall_at_iou50": 0.4,
+            "precision_at_iou50": 0.11764705882352941,
+            "matched_objects": 2,
+            "ground_truth_objects": 5,
+            "predicted_objects": 17
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7694926080738407,
+            "gt_mean_iou": 0.25649753602461356,
+            "recall_at_iou50": 0.3333333333333333,
+            "precision_at_iou50": 0.25,
+            "matched_objects": 3,
+            "ground_truth_objects": 9,
+            "predicted_objects": 12
+          }
+        }
+      }
+    },
+    "split2": {
+      "score_threshold": 0.5,
+      "match_iou_threshold": 0.5,
+      "mask_probability_threshold": 0.5,
+      "matching": "same-class, descending confidence, one-to-one; crowd/ignored GT excluded",
+      "segm": {
+        "overall": {
+          "matched_mean_iou": 0.850024298843732,
+          "gt_mean_iou": 0.37511941883756,
+          "recall_at_iou50": 0.44130434782608696,
+          "precision_at_iou50": 0.40763052208835343,
+          "matched_objects": 203,
+          "ground_truth_objects": 460,
+          "predicted_objects": 498
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8934682211395351,
+            "gt_mean_iou": 0.6185549223273704,
+            "recall_at_iou50": 0.6923076923076923,
+            "precision_at_iou50": 0.7105263157894737,
+            "matched_objects": 27,
+            "ground_truth_objects": 39,
+            "predicted_objects": 38
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8529457902351176,
+            "gt_mean_iou": 0.5544147636528265,
+            "recall_at_iou50": 0.65,
+            "precision_at_iou50": 0.6842105263157895,
+            "matched_objects": 13,
+            "ground_truth_objects": 20,
+            "predicted_objects": 19
+          },
+          "Can": {
+            "matched_mean_iou": 0.9178493396746383,
+            "gt_mean_iou": 0.6001322605564943,
+            "recall_at_iou50": 0.6538461538461539,
+            "precision_at_iou50": 0.7083333333333334,
+            "matched_objects": 17,
+            "ground_truth_objects": 26,
+            "predicted_objects": 24
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7591728584003171,
+            "gt_mean_iou": 0.257576505528679,
+            "recall_at_iou50": 0.3392857142857143,
+            "precision_at_iou50": 0.34545454545454546,
+            "matched_objects": 19,
+            "ground_truth_objects": 56,
+            "predicted_objects": 55
+          },
+          "Cup": {
+            "matched_mean_iou": 0.9072270784830282,
+            "gt_mean_iou": 0.3489334917242416,
+            "recall_at_iou50": 0.38461538461538464,
+            "precision_at_iou50": 0.5555555555555556,
+            "matched_objects": 5,
+            "ground_truth_objects": 13,
+            "predicted_objects": 9
+          },
+          "Lid": {
+            "matched_mean_iou": 0.9311225615782454,
+            "gt_mean_iou": 0.1330175087968922,
+            "recall_at_iou50": 0.14285714285714285,
+            "precision_at_iou50": 1.0,
+            "matched_objects": 1,
+            "ground_truth_objects": 7,
+            "predicted_objects": 1
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.839493244022508,
+            "gt_mean_iou": 0.3515377959344252,
+            "recall_at_iou50": 0.41875,
+            "precision_at_iou50": 0.27125506072874495,
+            "matched_objects": 67,
+            "ground_truth_objects": 160,
+            "predicted_objects": 247
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8687992178992707,
+            "gt_mean_iou": 0.4390705724867282,
+            "recall_at_iou50": 0.5053763440860215,
+            "precision_at_iou50": 0.5164835164835165,
+            "matched_objects": 47,
+            "ground_truth_objects": 93,
+            "predicted_objects": 91
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.6184191651126094,
+            "gt_mean_iou": 0.06184191651126094,
+            "recall_at_iou50": 0.1,
+            "precision_at_iou50": 0.3333333333333333,
+            "matched_objects": 1,
+            "ground_truth_objects": 10,
+            "predicted_objects": 3
+          },
+          "Straw": {
+            "matched_mean_iou": 0.6916641045831651,
+            "gt_mean_iou": 0.11527735076386082,
+            "recall_at_iou50": 0.16666666666666666,
+            "precision_at_iou50": 0.5454545454545454,
+            "matched_objects": 6,
+            "ground_truth_objects": 36,
+            "predicted_objects": 11
+          }
+        }
+      },
+      "bbox": {
+        "overall": {
+          "matched_mean_iou": 0.8363362532556785,
+          "gt_mean_iou": 0.3727150693856828,
+          "recall_at_iou50": 0.44565217391304346,
+          "precision_at_iou50": 0.41164658634538154,
+          "matched_objects": 205,
+          "ground_truth_objects": 460,
+          "predicted_objects": 498
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8806353097618328,
+            "gt_mean_iou": 0.6096705990658843,
+            "recall_at_iou50": 0.6923076923076923,
+            "precision_at_iou50": 0.7105263157894737,
+            "matched_objects": 27,
+            "ground_truth_objects": 39,
+            "predicted_objects": 38
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8635453078311663,
+            "gt_mean_iou": 0.5613044500902582,
+            "recall_at_iou50": 0.65,
+            "precision_at_iou50": 0.6842105263157895,
+            "matched_objects": 13,
+            "ground_truth_objects": 20,
+            "predicted_objects": 19
+          },
+          "Can": {
+            "matched_mean_iou": 0.8918551952811741,
+            "gt_mean_iou": 0.5831360892223061,
+            "recall_at_iou50": 0.6538461538461539,
+            "precision_at_iou50": 0.7083333333333334,
+            "matched_objects": 17,
+            "ground_truth_objects": 26,
+            "predicted_objects": 24
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7766118228844923,
+            "gt_mean_iou": 0.24962522878430107,
+            "recall_at_iou50": 0.32142857142857145,
+            "precision_at_iou50": 0.32727272727272727,
+            "matched_objects": 18,
+            "ground_truth_objects": 56,
+            "predicted_objects": 55
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8378385581255182,
+            "gt_mean_iou": 0.3866947191348546,
+            "recall_at_iou50": 0.46153846153846156,
+            "precision_at_iou50": 0.6666666666666666,
+            "matched_objects": 6,
+            "ground_truth_objects": 13,
+            "predicted_objects": 9
+          },
+          "Lid": {
+            "matched_mean_iou": 0.9136661368123176,
+            "gt_mean_iou": 0.13052373383033108,
+            "recall_at_iou50": 0.14285714285714285,
+            "precision_at_iou50": 1.0,
+            "matched_objects": 1,
+            "ground_truth_objects": 7,
+            "predicted_objects": 1
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8131932486232735,
+            "gt_mean_iou": 0.3456071306648912,
+            "recall_at_iou50": 0.425,
+            "precision_at_iou50": 0.27530364372469635,
+            "matched_objects": 68,
+            "ground_truth_objects": 160,
+            "predicted_objects": 247
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8545803117225889,
+            "gt_mean_iou": 0.4410737092761749,
+            "recall_at_iou50": 0.5161290322580645,
+            "precision_at_iou50": 0.5274725274725275,
+            "matched_objects": 48,
+            "ground_truth_objects": 93,
+            "predicted_objects": 91
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.6179651198005081,
+            "gt_mean_iou": 0.0617965119800508,
+            "recall_at_iou50": 0.1,
+            "precision_at_iou50": 0.3333333333333333,
+            "matched_objects": 1,
+            "ground_truth_objects": 10,
+            "predicted_objects": 3
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7382466576509708,
+            "gt_mean_iou": 0.12304110960849515,
+            "recall_at_iou50": 0.16666666666666666,
+            "precision_at_iou50": 0.5454545454545454,
+            "matched_objects": 6,
+            "ground_truth_objects": 36,
+            "predicted_objects": 11
+          }
+        }
+      }
+    },
+    "split3": {
+      "score_threshold": 0.5,
+      "match_iou_threshold": 0.5,
+      "mask_probability_threshold": 0.5,
+      "matching": "same-class, descending confidence, one-to-one; crowd/ignored GT excluded",
+      "segm": {
+        "overall": {
+          "matched_mean_iou": 0.8531844174944395,
+          "gt_mean_iou": 0.3117697069275582,
+          "recall_at_iou50": 0.36541889483065954,
+          "precision_at_iou50": 0.3106060606060606,
+          "matched_objects": 205,
+          "ground_truth_objects": 561,
+          "predicted_objects": 660
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8993404966520524,
+            "gt_mean_iou": 0.5076922158519651,
+            "recall_at_iou50": 0.5645161290322581,
+            "precision_at_iou50": 0.813953488372093,
+            "matched_objects": 35,
+            "ground_truth_objects": 62,
+            "predicted_objects": 43
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.772846131279264,
+            "gt_mean_iou": 0.30913845251170563,
+            "recall_at_iou50": 0.4,
+            "precision_at_iou50": 0.42105263157894735,
+            "matched_objects": 16,
+            "ground_truth_objects": 40,
+            "predicted_objects": 38
+          },
+          "Can": {
+            "matched_mean_iou": 0.9342083883321843,
+            "gt_mean_iou": 0.5338333647612482,
+            "recall_at_iou50": 0.5714285714285714,
+            "precision_at_iou50": 0.64,
+            "matched_objects": 16,
+            "ground_truth_objects": 28,
+            "predicted_objects": 25
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7762982929306272,
+            "gt_mean_iou": 0.12938304882177123,
+            "recall_at_iou50": 0.16666666666666666,
+            "precision_at_iou50": 0.24390243902439024,
+            "matched_objects": 10,
+            "ground_truth_objects": 60,
+            "predicted_objects": 41
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8640194790230744,
+            "gt_mean_iou": 0.3005285144428085,
+            "recall_at_iou50": 0.34782608695652173,
+            "precision_at_iou50": 0.47058823529411764,
+            "matched_objects": 8,
+            "ground_truth_objects": 23,
+            "predicted_objects": 17
+          },
+          "Lid": {
+            "matched_mean_iou": 0.9506641425390703,
+            "gt_mean_iou": 0.14625602192908774,
+            "recall_at_iou50": 0.15384615384615385,
+            "precision_at_iou50": 0.4,
+            "matched_objects": 2,
+            "ground_truth_objects": 13,
+            "predicted_objects": 5
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8329527077553502,
+            "gt_mean_iou": 0.30289189372921826,
+            "recall_at_iou50": 0.36363636363636365,
+            "precision_at_iou50": 0.20253164556962025,
+            "matched_objects": 80,
+            "ground_truth_objects": 220,
+            "predicted_objects": 395
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.883799088945261,
+            "gt_mean_iou": 0.3277007857886923,
+            "recall_at_iou50": 0.3707865168539326,
+            "precision_at_iou50": 0.44594594594594594,
+            "matched_objects": 33,
+            "ground_truth_objects": 89,
+            "predicted_objects": 74
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.6333793622897314,
+            "gt_mean_iou": 0.10556322704828856,
+            "recall_at_iou50": 0.16666666666666666,
+            "precision_at_iou50": 0.16666666666666666,
+            "matched_objects": 1,
+            "ground_truth_objects": 6,
+            "predicted_objects": 6
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7753957313186874,
+            "gt_mean_iou": 0.15507914626373748,
+            "recall_at_iou50": 0.2,
+            "precision_at_iou50": 0.25,
+            "matched_objects": 4,
+            "ground_truth_objects": 20,
+            "predicted_objects": 16
+          }
+        }
+      },
+      "bbox": {
+        "overall": {
+          "matched_mean_iou": 0.8433454082099457,
+          "gt_mean_iou": 0.3202006630101933,
+          "recall_at_iou50": 0.37967914438502676,
+          "precision_at_iou50": 0.32272727272727275,
+          "matched_objects": 213,
+          "ground_truth_objects": 561,
+          "predicted_objects": 660
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8931049706014044,
+            "gt_mean_iou": 0.4897672419427056,
+            "recall_at_iou50": 0.5483870967741935,
+            "precision_at_iou50": 0.7906976744186046,
+            "matched_objects": 34,
+            "ground_truth_objects": 62,
+            "predicted_objects": 43
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.7822258959558169,
+            "gt_mean_iou": 0.3324460057812222,
+            "recall_at_iou50": 0.425,
+            "precision_at_iou50": 0.4473684210526316,
+            "matched_objects": 17,
+            "ground_truth_objects": 40,
+            "predicted_objects": 38
+          },
+          "Can": {
+            "matched_mean_iou": 0.9021730750773655,
+            "gt_mean_iou": 0.5155274714727803,
+            "recall_at_iou50": 0.5714285714285714,
+            "precision_at_iou50": 0.64,
+            "matched_objects": 16,
+            "ground_truth_objects": 28,
+            "predicted_objects": 25
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.8124454887890934,
+            "gt_mean_iou": 0.1354075814648489,
+            "recall_at_iou50": 0.16666666666666666,
+            "precision_at_iou50": 0.24390243902439024,
+            "matched_objects": 10,
+            "ground_truth_objects": 60,
+            "predicted_objects": 41
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8380176867161712,
+            "gt_mean_iou": 0.29148441277084214,
+            "recall_at_iou50": 0.34782608695652173,
+            "precision_at_iou50": 0.47058823529411764,
+            "matched_objects": 8,
+            "ground_truth_objects": 23,
+            "predicted_objects": 17
+          },
+          "Lid": {
+            "matched_mean_iou": 0.9572987654731238,
+            "gt_mean_iou": 0.14727673314971135,
+            "recall_at_iou50": 0.15384615384615385,
+            "precision_at_iou50": 0.4,
+            "matched_objects": 2,
+            "ground_truth_objects": 13,
+            "predicted_objects": 5
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.82683167594416,
+            "gt_mean_iou": 0.32697434457791774,
+            "recall_at_iou50": 0.39545454545454545,
+            "precision_at_iou50": 0.22025316455696203,
+            "matched_objects": 87,
+            "ground_truth_objects": 220,
+            "predicted_objects": 395
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8556286722094661,
+            "gt_mean_iou": 0.3268693803946275,
+            "recall_at_iou50": 0.38202247191011235,
+            "precision_at_iou50": 0.4594594594594595,
+            "matched_objects": 34,
+            "ground_truth_objects": 89,
+            "predicted_objects": 74
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.5743752952277305,
+            "gt_mean_iou": 0.09572921587128841,
+            "recall_at_iou50": 0.16666666666666666,
+            "precision_at_iou50": 0.16666666666666666,
+            "matched_objects": 1,
+            "ground_truth_objects": 6,
+            "predicted_objects": 6
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7977734114314807,
+            "gt_mean_iou": 0.15955468228629616,
+            "recall_at_iou50": 0.2,
+            "precision_at_iou50": 0.25,
+            "matched_objects": 4,
+            "ground_truth_objects": 20,
+            "predicted_objects": 16
+          }
+        }
+      }
+    },
+    "split4": {
+      "score_threshold": 0.5,
+      "match_iou_threshold": 0.5,
+      "mask_probability_threshold": 0.5,
+      "matching": "same-class, descending confidence, one-to-one; crowd/ignored GT excluded",
+      "segm": {
+        "overall": {
+          "matched_mean_iou": 0.8548772257379025,
+          "gt_mean_iou": 0.3889306297276043,
+          "recall_at_iou50": 0.45495495495495497,
+          "precision_at_iou50": 0.4279661016949153,
+          "matched_objects": 202,
+          "ground_truth_objects": 444,
+          "predicted_objects": 472
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8764492951003111,
+            "gt_mean_iou": 0.5842995300668742,
+            "recall_at_iou50": 0.6666666666666666,
+            "precision_at_iou50": 0.7692307692307693,
+            "matched_objects": 30,
+            "ground_truth_objects": 45,
+            "predicted_objects": 39
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8492202458598015,
+            "gt_mean_iou": 0.35384176910825066,
+            "recall_at_iou50": 0.4166666666666667,
+            "precision_at_iou50": 0.45454545454545453,
+            "matched_objects": 10,
+            "ground_truth_objects": 24,
+            "predicted_objects": 22
+          },
+          "Can": {
+            "matched_mean_iou": 0.9185494600667449,
+            "gt_mean_iou": 0.7735153347930482,
+            "recall_at_iou50": 0.8421052631578947,
+            "precision_at_iou50": 0.5333333333333333,
+            "matched_objects": 16,
+            "ground_truth_objects": 19,
+            "predicted_objects": 30
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7582600409003357,
+            "gt_mean_iou": 0.2861358644906927,
+            "recall_at_iou50": 0.37735849056603776,
+            "precision_at_iou50": 0.5882352941176471,
+            "matched_objects": 20,
+            "ground_truth_objects": 53,
+            "predicted_objects": 34
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8991797479507585,
+            "gt_mean_iou": 0.4495898739753792,
+            "recall_at_iou50": 0.5,
+            "precision_at_iou50": 0.6363636363636364,
+            "matched_objects": 7,
+            "ground_truth_objects": 14,
+            "predicted_objects": 11
+          },
+          "Lid": {
+            "matched_mean_iou": 0.9461799095164417,
+            "gt_mean_iou": 0.18923598190328833,
+            "recall_at_iou50": 0.2,
+            "precision_at_iou50": 1.0,
+            "matched_objects": 1,
+            "ground_truth_objects": 5,
+            "predicted_objects": 1
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8575680718876131,
+            "gt_mean_iou": 0.35249730562251574,
+            "recall_at_iou50": 0.4110429447852761,
+            "precision_at_iou50": 0.366120218579235,
+            "matched_objects": 67,
+            "ground_truth_objects": 163,
+            "predicted_objects": 183
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8774292277201318,
+            "gt_mean_iou": 0.4287438271814281,
+            "recall_at_iou50": 0.48863636363636365,
+            "precision_at_iou50": 0.3524590163934426,
+            "matched_objects": 43,
+            "ground_truth_objects": 88,
+            "predicted_objects": 122
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.6602138174428729,
+            "gt_mean_iou": 0.14671418165397176,
+            "recall_at_iou50": 0.2222222222222222,
+            "precision_at_iou50": 0.3333333333333333,
+            "matched_objects": 2,
+            "ground_truth_objects": 9,
+            "predicted_objects": 6
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7150237866468435,
+            "gt_mean_iou": 0.17875594666171088,
+            "recall_at_iou50": 0.25,
+            "precision_at_iou50": 0.25,
+            "matched_objects": 6,
+            "ground_truth_objects": 24,
+            "predicted_objects": 24
+          }
+        }
+      },
+      "bbox": {
+        "overall": {
+          "matched_mean_iou": 0.8407660661131066,
+          "gt_mean_iou": 0.39008515680022515,
+          "recall_at_iou50": 0.46396396396396394,
+          "precision_at_iou50": 0.4364406779661017,
+          "matched_objects": 206,
+          "ground_truth_objects": 444,
+          "predicted_objects": 472
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8473757282937153,
+            "gt_mean_iou": 0.5460865804559499,
+            "recall_at_iou50": 0.6444444444444445,
+            "precision_at_iou50": 0.7435897435897436,
+            "matched_objects": 29,
+            "ground_truth_objects": 45,
+            "predicted_objects": 39
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.7698215424818929,
+            "gt_mean_iou": 0.35283487363753424,
+            "recall_at_iou50": 0.4583333333333333,
+            "precision_at_iou50": 0.5,
+            "matched_objects": 11,
+            "ground_truth_objects": 24,
+            "predicted_objects": 22
+          },
+          "Can": {
+            "matched_mean_iou": 0.8984754659610567,
+            "gt_mean_iou": 0.7566109187040477,
+            "recall_at_iou50": 0.8421052631578947,
+            "precision_at_iou50": 0.5333333333333333,
+            "matched_objects": 16,
+            "ground_truth_objects": 19,
+            "predicted_objects": 30
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7999867134329423,
+            "gt_mean_iou": 0.30188177865394045,
+            "recall_at_iou50": 0.37735849056603776,
+            "precision_at_iou50": 0.5882352941176471,
+            "matched_objects": 20,
+            "ground_truth_objects": 53,
+            "predicted_objects": 34
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8723526256371115,
+            "gt_mean_iou": 0.43617631281855573,
+            "recall_at_iou50": 0.5,
+            "precision_at_iou50": 0.6363636363636364,
+            "matched_objects": 7,
+            "ground_truth_objects": 14,
+            "predicted_objects": 11
+          },
+          "Lid": {
+            "matched_mean_iou": 0.8944648336566872,
+            "gt_mean_iou": 0.17889296673133742,
+            "recall_at_iou50": 0.2,
+            "precision_at_iou50": 1.0,
+            "matched_objects": 1,
+            "ground_truth_objects": 5,
+            "predicted_objects": 1
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.853806242417671,
+            "gt_mean_iou": 0.3561891072662676,
+            "recall_at_iou50": 0.4171779141104294,
+            "precision_at_iou50": 0.37158469945355194,
+            "matched_objects": 68,
+            "ground_truth_objects": 163,
+            "predicted_objects": 183
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8434624179866915,
+            "gt_mean_iou": 0.43131600919774,
+            "recall_at_iou50": 0.5113636363636364,
+            "precision_at_iou50": 0.36885245901639346,
+            "matched_objects": 45,
+            "ground_truth_objects": 88,
+            "predicted_objects": 122
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.6999685973750103,
+            "gt_mean_iou": 0.15554857719444673,
+            "recall_at_iou50": 0.2222222222222222,
+            "precision_at_iou50": 0.3333333333333333,
+            "matched_objects": 2,
+            "ground_truth_objects": 9,
+            "predicted_objects": 6
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7664330151109188,
+            "gt_mean_iou": 0.22354296274068464,
+            "recall_at_iou50": 0.2916666666666667,
+            "precision_at_iou50": 0.2916666666666667,
+            "matched_objects": 7,
+            "ground_truth_objects": 24,
+            "predicted_objects": 24
+          }
+        }
+      }
+    },
+    "split5": {
+      "score_threshold": 0.5,
+      "match_iou_threshold": 0.5,
+      "mask_probability_threshold": 0.5,
+      "matching": "same-class, descending confidence, one-to-one; crowd/ignored GT excluded",
+      "segm": {
+        "overall": {
+          "matched_mean_iou": 0.855465666787476,
+          "gt_mean_iou": 0.373432674143308,
+          "recall_at_iou50": 0.4365256124721604,
+          "precision_at_iou50": 0.4224137931034483,
+          "matched_objects": 196,
+          "ground_truth_objects": 449,
+          "predicted_objects": 464
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8918934512431153,
+            "gt_mean_iou": 0.6267359387113782,
+            "recall_at_iou50": 0.7027027027027027,
+            "precision_at_iou50": 0.7647058823529411,
+            "matched_objects": 26,
+            "ground_truth_objects": 37,
+            "predicted_objects": 34
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.7821944039718467,
+            "gt_mean_iou": 0.29332290148944257,
+            "recall_at_iou50": 0.375,
+            "precision_at_iou50": 0.5294117647058824,
+            "matched_objects": 9,
+            "ground_truth_objects": 24,
+            "predicted_objects": 17
+          },
+          "Can": {
+            "matched_mean_iou": 0.9176001520271431,
+            "gt_mean_iou": 0.532800088273825,
+            "recall_at_iou50": 0.5806451612903226,
+            "precision_at_iou50": 0.6666666666666666,
+            "matched_objects": 18,
+            "ground_truth_objects": 31,
+            "predicted_objects": 27
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7700336163813026,
+            "gt_mean_iou": 0.3013175020622489,
+            "recall_at_iou50": 0.391304347826087,
+            "precision_at_iou50": 0.20454545454545456,
+            "matched_objects": 18,
+            "ground_truth_objects": 46,
+            "predicted_objects": 88
+          },
+          "Cup": {
+            "matched_mean_iou": 0.9462564865195008,
+            "gt_mean_iou": 0.5322692736672192,
+            "recall_at_iou50": 0.5625,
+            "precision_at_iou50": 0.6428571428571429,
+            "matched_objects": 9,
+            "ground_truth_objects": 16,
+            "predicted_objects": 14
+          },
+          "Lid": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 8,
+            "predicted_objects": 3
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8679203702347261,
+            "gt_mean_iou": 0.33815079359794525,
+            "recall_at_iou50": 0.38961038961038963,
+            "precision_at_iou50": 0.37037037037037035,
+            "matched_objects": 60,
+            "ground_truth_objects": 154,
+            "predicted_objects": 162
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8363025683502366,
+            "gt_mean_iou": 0.41409156296953464,
+            "recall_at_iou50": 0.49514563106796117,
+            "precision_at_iou50": 0.5204081632653061,
+            "matched_objects": 51,
+            "ground_truth_objects": 103,
+            "predicted_objects": 98
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.6063893911995177,
+            "gt_mean_iou": 0.04042595941330118,
+            "recall_at_iou50": 0.06666666666666667,
+            "precision_at_iou50": 0.125,
+            "matched_objects": 1,
+            "ground_truth_objects": 15,
+            "predicted_objects": 8
+          },
+          "Straw": {
+            "matched_mean_iou": 0.8038831302762475,
+            "gt_mean_iou": 0.21436883474033266,
+            "recall_at_iou50": 0.26666666666666666,
+            "precision_at_iou50": 0.3076923076923077,
+            "matched_objects": 4,
+            "ground_truth_objects": 15,
+            "predicted_objects": 13
+          }
+        }
+      },
+      "bbox": {
+        "overall": {
+          "matched_mean_iou": 0.8511562699623334,
+          "gt_mean_iou": 0.38102986695418484,
+          "recall_at_iou50": 0.44766146993318484,
+          "precision_at_iou50": 0.4331896551724138,
+          "matched_objects": 201,
+          "ground_truth_objects": 449,
+          "predicted_objects": 464
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8765325653663294,
+            "gt_mean_iou": 0.6159418026898531,
+            "recall_at_iou50": 0.7027027027027027,
+            "precision_at_iou50": 0.7647058823529411,
+            "matched_objects": 26,
+            "ground_truth_objects": 37,
+            "predicted_objects": 34
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8664895455250204,
+            "gt_mean_iou": 0.3249335795718826,
+            "recall_at_iou50": 0.375,
+            "precision_at_iou50": 0.5294117647058824,
+            "matched_objects": 9,
+            "ground_truth_objects": 24,
+            "predicted_objects": 17
+          },
+          "Can": {
+            "matched_mean_iou": 0.8921420130968767,
+            "gt_mean_iou": 0.518017943088509,
+            "recall_at_iou50": 0.5806451612903226,
+            "precision_at_iou50": 0.6666666666666666,
+            "matched_objects": 18,
+            "ground_truth_objects": 31,
+            "predicted_objects": 27
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7892749367047431,
+            "gt_mean_iou": 0.32600486516065474,
+            "recall_at_iou50": 0.41304347826086957,
+            "precision_at_iou50": 0.2159090909090909,
+            "matched_objects": 19,
+            "ground_truth_objects": 46,
+            "predicted_objects": 88
+          },
+          "Cup": {
+            "matched_mean_iou": 0.9032179460863341,
+            "gt_mean_iou": 0.508060094673563,
+            "recall_at_iou50": 0.5625,
+            "precision_at_iou50": 0.6428571428571429,
+            "matched_objects": 9,
+            "ground_truth_objects": 16,
+            "predicted_objects": 14
+          },
+          "Lid": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 8,
+            "predicted_objects": 3
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8640173088823432,
+            "gt_mean_iou": 0.33663012034377005,
+            "recall_at_iou50": 0.38961038961038963,
+            "precision_at_iou50": 0.37037037037037035,
+            "matched_objects": 60,
+            "ground_truth_objects": 154,
+            "predicted_objects": 162
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8248229600551635,
+            "gt_mean_iou": 0.4164154749793059,
+            "recall_at_iou50": 0.5048543689320388,
+            "precision_at_iou50": 0.5306122448979592,
+            "matched_objects": 52,
+            "ground_truth_objects": 103,
+            "predicted_objects": 98
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.7316628028112636,
+            "gt_mean_iou": 0.14633256056225272,
+            "recall_at_iou50": 0.2,
+            "precision_at_iou50": 0.375,
+            "matched_objects": 3,
+            "ground_truth_objects": 15,
+            "predicted_objects": 8
+          },
+          "Straw": {
+            "matched_mean_iou": 0.8767190482050922,
+            "gt_mean_iou": 0.29223968273503065,
+            "recall_at_iou50": 0.3333333333333333,
+            "precision_at_iou50": 0.38461538461538464,
+            "matched_objects": 5,
+            "ground_truth_objects": 15,
+            "predicted_objects": 13
+          }
+        }
+      }
+    },
+    "split6": {
+      "score_threshold": 0.5,
+      "match_iou_threshold": 0.5,
+      "mask_probability_threshold": 0.5,
+      "matching": "same-class, descending confidence, one-to-one; crowd/ignored GT excluded",
+      "segm": {
+        "overall": {
+          "matched_mean_iou": 0.8569626252911365,
+          "gt_mean_iou": 0.31756239128696373,
+          "recall_at_iou50": 0.37056737588652483,
+          "precision_at_iou50": 0.396584440227704,
+          "matched_objects": 209,
+          "ground_truth_objects": 564,
+          "predicted_objects": 527
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8317990647956743,
+            "gt_mean_iou": 0.48059501521527853,
+            "recall_at_iou50": 0.5777777777777777,
+            "precision_at_iou50": 0.7027027027027027,
+            "matched_objects": 26,
+            "ground_truth_objects": 45,
+            "predicted_objects": 37
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8806187977261678,
+            "gt_mean_iou": 0.4127900614341411,
+            "recall_at_iou50": 0.46875,
+            "precision_at_iou50": 0.38461538461538464,
+            "matched_objects": 15,
+            "ground_truth_objects": 32,
+            "predicted_objects": 39
+          },
+          "Can": {
+            "matched_mean_iou": 0.9023185071008171,
+            "gt_mean_iou": 0.6349648753672417,
+            "recall_at_iou50": 0.7037037037037037,
+            "precision_at_iou50": 0.5277777777777778,
+            "matched_objects": 19,
+            "ground_truth_objects": 27,
+            "predicted_objects": 36
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7645446693429334,
+            "gt_mean_iou": 0.14382523482688847,
+            "recall_at_iou50": 0.18811881188118812,
+            "precision_at_iou50": 0.40425531914893614,
+            "matched_objects": 19,
+            "ground_truth_objects": 101,
+            "predicted_objects": 47
+          },
+          "Cup": {
+            "matched_mean_iou": 0.9154231965960531,
+            "gt_mean_iou": 0.4818016824189752,
+            "recall_at_iou50": 0.5263157894736842,
+            "precision_at_iou50": 0.5555555555555556,
+            "matched_objects": 10,
+            "ground_truth_objects": 19,
+            "predicted_objects": 18
+          },
+          "Lid": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 5,
+            "predicted_objects": 3
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8505170496762912,
+            "gt_mean_iou": 0.31076584507402943,
+            "recall_at_iou50": 0.36538461538461536,
+            "precision_at_iou50": 0.31932773109243695,
+            "matched_objects": 76,
+            "ground_truth_objects": 208,
+            "predicted_objects": 238
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8975365689935394,
+            "gt_mean_iou": 0.38735788767089596,
+            "recall_at_iou50": 0.43157894736842106,
+            "precision_at_iou50": 0.4823529411764706,
+            "matched_objects": 41,
+            "ground_truth_objects": 95,
+            "predicted_objects": 85
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.717931294447053,
+            "gt_mean_iou": 0.08446250522906505,
+            "recall_at_iou50": 0.11764705882352941,
+            "precision_at_iou50": 0.2,
+            "matched_objects": 2,
+            "ground_truth_objects": 17,
+            "predicted_objects": 10
+          },
+          "Straw": {
+            "matched_mean_iou": 0.5703410238483648,
+            "gt_mean_iou": 0.03802273492322432,
+            "recall_at_iou50": 0.06666666666666667,
+            "precision_at_iou50": 0.07142857142857142,
+            "matched_objects": 1,
+            "ground_truth_objects": 15,
+            "predicted_objects": 14
+          }
+        }
+      },
+      "bbox": {
+        "overall": {
+          "matched_mean_iou": 0.8405866077661996,
+          "gt_mean_iou": 0.31596517880573466,
+          "recall_at_iou50": 0.375886524822695,
+          "precision_at_iou50": 0.40227703984819735,
+          "matched_objects": 212,
+          "ground_truth_objects": 564,
+          "predicted_objects": 527
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8364302638308062,
+            "gt_mean_iou": 0.46468347990600345,
+            "recall_at_iou50": 0.5555555555555556,
+            "precision_at_iou50": 0.6756756756756757,
+            "matched_objects": 25,
+            "ground_truth_objects": 45,
+            "predicted_objects": 37
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.860001907544438,
+            "gt_mean_iou": 0.430000953772219,
+            "recall_at_iou50": 0.5,
+            "precision_at_iou50": 0.41025641025641024,
+            "matched_objects": 16,
+            "ground_truth_objects": 32,
+            "predicted_objects": 39
+          },
+          "Can": {
+            "matched_mean_iou": 0.8830675007653125,
+            "gt_mean_iou": 0.6214178709089234,
+            "recall_at_iou50": 0.7037037037037037,
+            "precision_at_iou50": 0.5277777777777778,
+            "matched_objects": 19,
+            "ground_truth_objects": 27,
+            "predicted_objects": 36
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.8373231182802874,
+            "gt_mean_iou": 0.1575162301715392,
+            "recall_at_iou50": 0.18811881188118812,
+            "precision_at_iou50": 0.40425531914893614,
+            "matched_objects": 19,
+            "ground_truth_objects": 101,
+            "predicted_objects": 47
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8758988523228564,
+            "gt_mean_iou": 0.46099939595939804,
+            "recall_at_iou50": 0.5263157894736842,
+            "precision_at_iou50": 0.5555555555555556,
+            "matched_objects": 10,
+            "ground_truth_objects": 19,
+            "predicted_objects": 18
+          },
+          "Lid": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 5,
+            "predicted_objects": 3
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8333671158112469,
+            "gt_mean_iou": 0.3044995230848787,
+            "recall_at_iou50": 0.36538461538461536,
+            "precision_at_iou50": 0.31932773109243695,
+            "matched_objects": 76,
+            "ground_truth_objects": 208,
+            "predicted_objects": 238
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8421393879096329,
+            "gt_mean_iou": 0.3811788808433076,
+            "recall_at_iou50": 0.45263157894736844,
+            "precision_at_iou50": 0.5058823529411764,
+            "matched_objects": 43,
+            "ground_truth_objects": 95,
+            "predicted_objects": 85
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.6314075473206602,
+            "gt_mean_iou": 0.07428324086125414,
+            "recall_at_iou50": 0.11764705882352941,
+            "precision_at_iou50": 0.2,
+            "matched_objects": 2,
+            "ground_truth_objects": 17,
+            "predicted_objects": 10
+          },
+          "Straw": {
+            "matched_mean_iou": 0.6382269342239566,
+            "gt_mean_iou": 0.08509692456319422,
+            "recall_at_iou50": 0.13333333333333333,
+            "precision_at_iou50": 0.14285714285714285,
+            "matched_objects": 2,
+            "ground_truth_objects": 15,
+            "predicted_objects": 14
+          }
+        }
+      }
+    },
+    "split7": {
+      "score_threshold": 0.5,
+      "match_iou_threshold": 0.5,
+      "mask_probability_threshold": 0.5,
+      "matching": "same-class, descending confidence, one-to-one; crowd/ignored GT excluded",
+      "segm": {
+        "overall": {
+          "matched_mean_iou": 0.8481875019027045,
+          "gt_mean_iou": 0.3396382502265648,
+          "recall_at_iou50": 0.4004282655246253,
+          "precision_at_iou50": 0.3953488372093023,
+          "matched_objects": 187,
+          "ground_truth_objects": 467,
+          "predicted_objects": 473
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8833242085861254,
+            "gt_mean_iou": 0.6445879359952806,
+            "recall_at_iou50": 0.7297297297297297,
+            "precision_at_iou50": 0.4909090909090909,
+            "matched_objects": 27,
+            "ground_truth_objects": 37,
+            "predicted_objects": 55
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8174044098130236,
+            "gt_mean_iou": 0.47157946719982125,
+            "recall_at_iou50": 0.5769230769230769,
+            "precision_at_iou50": 0.39473684210526316,
+            "matched_objects": 15,
+            "ground_truth_objects": 26,
+            "predicted_objects": 38
+          },
+          "Can": {
+            "matched_mean_iou": 0.8773004110456014,
+            "gt_mean_iou": 0.42110419730188875,
+            "recall_at_iou50": 0.48,
+            "precision_at_iou50": 0.46153846153846156,
+            "matched_objects": 12,
+            "ground_truth_objects": 25,
+            "predicted_objects": 26
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7432670365841463,
+            "gt_mean_iou": 0.17652592118873472,
+            "recall_at_iou50": 0.2375,
+            "precision_at_iou50": 0.16521739130434782,
+            "matched_objects": 19,
+            "ground_truth_objects": 80,
+            "predicted_objects": 115
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8687089799446855,
+            "gt_mean_iou": 0.5308777099661968,
+            "recall_at_iou50": 0.6111111111111112,
+            "precision_at_iou50": 0.3548387096774194,
+            "matched_objects": 11,
+            "ground_truth_objects": 18,
+            "predicted_objects": 31
+          },
+          "Lid": {
+            "matched_mean_iou": 0.870615064411711,
+            "gt_mean_iou": 0.2374404721122848,
+            "recall_at_iou50": 0.2727272727272727,
+            "precision_at_iou50": 0.6,
+            "matched_objects": 3,
+            "ground_truth_objects": 11,
+            "predicted_objects": 5
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8677945455500322,
+            "gt_mean_iou": 0.27433504988355856,
+            "recall_at_iou50": 0.3161290322580645,
+            "precision_at_iou50": 0.47115384615384615,
+            "matched_objects": 49,
+            "ground_truth_objects": 155,
+            "predicted_objects": 104
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8651989927745105,
+            "gt_mean_iou": 0.40829615389358925,
+            "recall_at_iou50": 0.47191011235955055,
+            "precision_at_iou50": 0.6268656716417911,
+            "matched_objects": 42,
+            "ground_truth_objects": 89,
+            "predicted_objects": 67
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.8153645757988589,
+            "gt_mean_iou": 0.3057617159245721,
+            "recall_at_iou50": 0.375,
+            "precision_at_iou50": 0.3333333333333333,
+            "matched_objects": 3,
+            "ground_truth_objects": 8,
+            "predicted_objects": 9
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7294227201057888,
+            "gt_mean_iou": 0.2431409067019296,
+            "recall_at_iou50": 0.3333333333333333,
+            "precision_at_iou50": 0.2608695652173913,
+            "matched_objects": 6,
+            "ground_truth_objects": 18,
+            "predicted_objects": 23
+          }
+        }
+      },
+      "bbox": {
+        "overall": {
+          "matched_mean_iou": 0.8451180289536375,
+          "gt_mean_iou": 0.34564784481829713,
+          "recall_at_iou50": 0.4089935760171306,
+          "precision_at_iou50": 0.40380549682875266,
+          "matched_objects": 191,
+          "ground_truth_objects": 467,
+          "predicted_objects": 473
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8676475962796165,
+            "gt_mean_iou": 0.6331482459337743,
+            "recall_at_iou50": 0.7297297297297297,
+            "precision_at_iou50": 0.4909090909090909,
+            "matched_objects": 27,
+            "ground_truth_objects": 37,
+            "predicted_objects": 55
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8281239603669811,
+            "gt_mean_iou": 0.4777638232886429,
+            "recall_at_iou50": 0.5769230769230769,
+            "precision_at_iou50": 0.39473684210526316,
+            "matched_objects": 15,
+            "ground_truth_objects": 26,
+            "predicted_objects": 38
+          },
+          "Can": {
+            "matched_mean_iou": 0.8420874975749363,
+            "gt_mean_iou": 0.40420199883596936,
+            "recall_at_iou50": 0.48,
+            "precision_at_iou50": 0.46153846153846156,
+            "matched_objects": 12,
+            "ground_truth_objects": 25,
+            "predicted_objects": 26
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7761855406663097,
+            "gt_mean_iou": 0.19404638516657743,
+            "recall_at_iou50": 0.25,
+            "precision_at_iou50": 0.17391304347826086,
+            "matched_objects": 20,
+            "ground_truth_objects": 80,
+            "predicted_objects": 115
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8234053673016395,
+            "gt_mean_iou": 0.5031921689065574,
+            "recall_at_iou50": 0.6111111111111112,
+            "precision_at_iou50": 0.3548387096774194,
+            "matched_objects": 11,
+            "ground_truth_objects": 18,
+            "predicted_objects": 31
+          },
+          "Lid": {
+            "matched_mean_iou": 0.8582998366360135,
+            "gt_mean_iou": 0.23408177362800373,
+            "recall_at_iou50": 0.2727272727272727,
+            "precision_at_iou50": 0.6,
+            "matched_objects": 3,
+            "ground_truth_objects": 11,
+            "predicted_objects": 5
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.87723896250504,
+            "gt_mean_iou": 0.28298031048549677,
+            "recall_at_iou50": 0.3225806451612903,
+            "precision_at_iou50": 0.4807692307692308,
+            "matched_objects": 50,
+            "ground_truth_objects": 155,
+            "predicted_objects": 104
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8535119700127873,
+            "gt_mean_iou": 0.41237095180393096,
+            "recall_at_iou50": 0.48314606741573035,
+            "precision_at_iou50": 0.6417910447761194,
+            "matched_objects": 43,
+            "ground_truth_objects": 89,
+            "predicted_objects": 67
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.787845307730584,
+            "gt_mean_iou": 0.295441990398969,
+            "recall_at_iou50": 0.375,
+            "precision_at_iou50": 0.3333333333333333,
+            "matched_objects": 3,
+            "ground_truth_objects": 8,
+            "predicted_objects": 9
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7687972759493293,
+            "gt_mean_iou": 0.29897671842473916,
+            "recall_at_iou50": 0.3888888888888889,
+            "precision_at_iou50": 0.30434782608695654,
+            "matched_objects": 7,
+            "ground_truth_objects": 18,
+            "predicted_objects": 23
+          }
+        }
+      }
+    },
+    "split8": {
+      "score_threshold": 0.5,
+      "match_iou_threshold": 0.5,
+      "mask_probability_threshold": 0.5,
+      "matching": "same-class, descending confidence, one-to-one; crowd/ignored GT excluded",
+      "segm": {
+        "overall": {
+          "matched_mean_iou": 0.7950327305071925,
+          "gt_mean_iou": 0.06394828484514375,
+          "recall_at_iou50": 0.08043478260869565,
+          "precision_at_iou50": 0.23125,
+          "matched_objects": 37,
+          "ground_truth_objects": 460,
+          "predicted_objects": 160
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8064620073862152,
+            "gt_mean_iou": 0.18610661708912657,
+            "recall_at_iou50": 0.23076923076923078,
+            "precision_at_iou50": 0.5625,
+            "matched_objects": 9,
+            "ground_truth_objects": 39,
+            "predicted_objects": 16
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.7988132391489028,
+            "gt_mean_iou": 0.08558713276595387,
+            "recall_at_iou50": 0.10714285714285714,
+            "precision_at_iou50": 0.25,
+            "matched_objects": 3,
+            "ground_truth_objects": 28,
+            "predicted_objects": 12
+          },
+          "Can": {
+            "matched_mean_iou": 0.7774801267098376,
+            "gt_mean_iou": 0.30340687871603417,
+            "recall_at_iou50": 0.3902439024390244,
+            "precision_at_iou50": 0.2191780821917808,
+            "matched_objects": 16,
+            "ground_truth_objects": 41,
+            "predicted_objects": 73
+          },
+          "Cigarette": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": null,
+            "matched_objects": 0,
+            "ground_truth_objects": 61,
+            "predicted_objects": 0
+          },
+          "Cup": {
+            "matched_mean_iou": 0.810493832204254,
+            "gt_mean_iou": 0.06754115268368784,
+            "recall_at_iou50": 0.08333333333333333,
+            "precision_at_iou50": 1.0,
+            "matched_objects": 2,
+            "ground_truth_objects": 24,
+            "predicted_objects": 2
+          },
+          "Lid": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": null,
+            "matched_objects": 0,
+            "ground_truth_objects": 7,
+            "predicted_objects": 0
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8082099174334225,
+            "gt_mean_iou": 0.02557626320991844,
+            "recall_at_iou50": 0.03164556962025317,
+            "precision_at_iou50": 0.625,
+            "matched_objects": 5,
+            "ground_truth_objects": 158,
+            "predicted_objects": 8
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.9018746572838604,
+            "gt_mean_iou": 0.012024995430451471,
+            "recall_at_iou50": 0.013333333333333334,
+            "precision_at_iou50": 0.16666666666666666,
+            "matched_objects": 1,
+            "ground_truth_objects": 75,
+            "predicted_objects": 6
+          },
+          "Pop tab": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 13,
+            "predicted_objects": 34
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7580193086265961,
+            "gt_mean_iou": 0.05414423633047115,
+            "recall_at_iou50": 0.07142857142857142,
+            "precision_at_iou50": 0.1111111111111111,
+            "matched_objects": 1,
+            "ground_truth_objects": 14,
+            "predicted_objects": 9
+          }
+        }
+      },
+      "bbox": {
+        "overall": {
+          "matched_mean_iou": 0.7770171403956795,
+          "gt_mean_iou": 0.06587754016398152,
+          "recall_at_iou50": 0.08478260869565217,
+          "precision_at_iou50": 0.24375,
+          "matched_objects": 39,
+          "ground_truth_objects": 460,
+          "predicted_objects": 160
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.7731076826019243,
+            "gt_mean_iou": 0.1784094652158287,
+            "recall_at_iou50": 0.23076923076923078,
+            "precision_at_iou50": 0.5625,
+            "matched_objects": 9,
+            "ground_truth_objects": 39,
+            "predicted_objects": 16
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.7798446415460917,
+            "gt_mean_iou": 0.08355478302279554,
+            "recall_at_iou50": 0.10714285714285714,
+            "precision_at_iou50": 0.25,
+            "matched_objects": 3,
+            "ground_truth_objects": 28,
+            "predicted_objects": 12
+          },
+          "Can": {
+            "matched_mean_iou": 0.7531244142435917,
+            "gt_mean_iou": 0.2939022104365236,
+            "recall_at_iou50": 0.3902439024390244,
+            "precision_at_iou50": 0.2191780821917808,
+            "matched_objects": 16,
+            "ground_truth_objects": 41,
+            "predicted_objects": 73
+          },
+          "Cigarette": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": null,
+            "matched_objects": 0,
+            "ground_truth_objects": 61,
+            "predicted_objects": 0
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8728514335268702,
+            "gt_mean_iou": 0.07273761946057251,
+            "recall_at_iou50": 0.08333333333333333,
+            "precision_at_iou50": 1.0,
+            "matched_objects": 2,
+            "ground_truth_objects": 24,
+            "predicted_objects": 2
+          },
+          "Lid": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": null,
+            "matched_objects": 0,
+            "ground_truth_objects": 7,
+            "predicted_objects": 0
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.8127581488805788,
+            "gt_mean_iou": 0.025720194584828448,
+            "recall_at_iou50": 0.03164556962025317,
+            "precision_at_iou50": 0.625,
+            "matched_objects": 5,
+            "ground_truth_objects": 158,
+            "predicted_objects": 8
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8934780063034451,
+            "gt_mean_iou": 0.011913040084045935,
+            "recall_at_iou50": 0.013333333333333334,
+            "precision_at_iou50": 0.16666666666666666,
+            "matched_objects": 1,
+            "ground_truth_objects": 75,
+            "predicted_objects": 6
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.6150542660898282,
+            "gt_mean_iou": 0.047311866622294474,
+            "recall_at_iou50": 0.07692307692307693,
+            "precision_at_iou50": 0.029411764705882353,
+            "matched_objects": 1,
+            "ground_truth_objects": 13,
+            "predicted_objects": 34
+          },
+          "Straw": {
+            "matched_mean_iou": 0.8190744478142649,
+            "gt_mean_iou": 0.11701063540203784,
+            "recall_at_iou50": 0.14285714285714285,
+            "precision_at_iou50": 0.2222222222222222,
+            "matched_objects": 2,
+            "ground_truth_objects": 14,
+            "predicted_objects": 9
+          }
+        }
+      }
+    },
+    "split9": {
+      "score_threshold": 0.5,
+      "match_iou_threshold": 0.5,
+      "mask_probability_threshold": 0.5,
+      "matching": "same-class, descending confidence, one-to-one; crowd/ignored GT excluded",
+      "segm": {
+        "overall": {
+          "matched_mean_iou": 0.8542410650532554,
+          "gt_mean_iou": 0.38409364841460863,
+          "recall_at_iou50": 0.44963144963144963,
+          "precision_at_iou50": 0.4609571788413098,
+          "matched_objects": 183,
+          "ground_truth_objects": 407,
+          "predicted_objects": 397
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.9095083702126265,
+            "gt_mean_iou": 0.6747965327384002,
+            "recall_at_iou50": 0.7419354838709677,
+            "precision_at_iou50": 0.6052631578947368,
+            "matched_objects": 23,
+            "ground_truth_objects": 31,
+            "predicted_objects": 38
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8628344073002686,
+            "gt_mean_iou": 0.517700644380161,
+            "recall_at_iou50": 0.6,
+            "precision_at_iou50": 0.40540540540540543,
+            "matched_objects": 15,
+            "ground_truth_objects": 25,
+            "predicted_objects": 37
+          },
+          "Can": {
+            "matched_mean_iou": 0.8902293511269821,
+            "gt_mean_iou": 0.890229351126982,
+            "recall_at_iou50": 1.0,
+            "precision_at_iou50": 0.6060606060606061,
+            "matched_objects": 20,
+            "ground_truth_objects": 20,
+            "predicted_objects": 33
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7459854212752323,
+            "gt_mean_iou": 0.22379562638256972,
+            "recall_at_iou50": 0.3,
+            "precision_at_iou50": 0.43902439024390244,
+            "matched_objects": 18,
+            "ground_truth_objects": 60,
+            "predicted_objects": 41
+          },
+          "Cup": {
+            "matched_mean_iou": 0.9068723816398507,
+            "gt_mean_iou": 0.3454751930056575,
+            "recall_at_iou50": 0.38095238095238093,
+            "precision_at_iou50": 0.47058823529411764,
+            "matched_objects": 8,
+            "ground_truth_objects": 21,
+            "predicted_objects": 17
+          },
+          "Lid": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 8,
+            "predicted_objects": 1
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.86218015815668,
+            "gt_mean_iou": 0.3939763636609995,
+            "recall_at_iou50": 0.45695364238410596,
+            "precision_at_iou50": 0.3898305084745763,
+            "matched_objects": 69,
+            "ground_truth_objects": 151,
+            "predicted_objects": 177
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8666533630801783,
+            "gt_mean_iou": 0.29332883058098347,
+            "recall_at_iou50": 0.3384615384615385,
+            "precision_at_iou50": 0.5945945945945946,
+            "matched_objects": 22,
+            "ground_truth_objects": 65,
+            "predicted_objects": 37
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.7980989497123026,
+            "gt_mean_iou": 0.1596197899424605,
+            "recall_at_iou50": 0.2,
+            "precision_at_iou50": 0.5,
+            "matched_objects": 2,
+            "ground_truth_objects": 10,
+            "predicted_objects": 4
+          },
+          "Straw": {
+            "matched_mean_iou": 0.6374333036232004,
+            "gt_mean_iou": 0.23903748885870013,
+            "recall_at_iou50": 0.375,
+            "precision_at_iou50": 0.5,
+            "matched_objects": 6,
+            "ground_truth_objects": 16,
+            "predicted_objects": 12
+          }
+        }
+      },
+      "bbox": {
+        "overall": {
+          "matched_mean_iou": 0.8505289267310807,
+          "gt_mean_iou": 0.38451430594230673,
+          "recall_at_iou50": 0.4520884520884521,
+          "precision_at_iou50": 0.4634760705289673,
+          "matched_objects": 184,
+          "ground_truth_objects": 407,
+          "predicted_objects": 397
+        },
+        "per_class": {
+          "Bottle": {
+            "matched_mean_iou": 0.8872751392305858,
+            "gt_mean_iou": 0.6583009097517248,
+            "recall_at_iou50": 0.7419354838709677,
+            "precision_at_iou50": 0.6052631578947368,
+            "matched_objects": 23,
+            "ground_truth_objects": 31,
+            "predicted_objects": 38
+          },
+          "Bottle cap": {
+            "matched_mean_iou": 0.8395097296998728,
+            "gt_mean_iou": 0.5037058378199236,
+            "recall_at_iou50": 0.6,
+            "precision_at_iou50": 0.40540540540540543,
+            "matched_objects": 15,
+            "ground_truth_objects": 25,
+            "predicted_objects": 37
+          },
+          "Can": {
+            "matched_mean_iou": 0.8560150094222279,
+            "gt_mean_iou": 0.8560150094222279,
+            "recall_at_iou50": 1.0,
+            "precision_at_iou50": 0.6060606060606061,
+            "matched_objects": 20,
+            "ground_truth_objects": 20,
+            "predicted_objects": 33
+          },
+          "Cigarette": {
+            "matched_mean_iou": 0.7951112195408746,
+            "gt_mean_iou": 0.23853336586226234,
+            "recall_at_iou50": 0.3,
+            "precision_at_iou50": 0.43902439024390244,
+            "matched_objects": 18,
+            "ground_truth_objects": 60,
+            "predicted_objects": 41
+          },
+          "Cup": {
+            "matched_mean_iou": 0.8734819569669299,
+            "gt_mean_iou": 0.3327550312254971,
+            "recall_at_iou50": 0.38095238095238093,
+            "precision_at_iou50": 0.47058823529411764,
+            "matched_objects": 8,
+            "ground_truth_objects": 21,
+            "predicted_objects": 17
+          },
+          "Lid": {
+            "matched_mean_iou": null,
+            "gt_mean_iou": 0.0,
+            "recall_at_iou50": 0.0,
+            "precision_at_iou50": 0.0,
+            "matched_objects": 0,
+            "ground_truth_objects": 8,
+            "predicted_objects": 1
+          },
+          "Other Litter": {
+            "matched_mean_iou": 0.860846696126501,
+            "gt_mean_iou": 0.4047689763243812,
+            "recall_at_iou50": 0.47019867549668876,
+            "precision_at_iou50": 0.4011299435028249,
+            "matched_objects": 71,
+            "ground_truth_objects": 151,
+            "predicted_objects": 177
+          },
+          "Plastic bag + wrapper": {
+            "matched_mean_iou": 0.8380702822943475,
+            "gt_mean_iou": 0.2836545570842407,
+            "recall_at_iou50": 0.3384615384615385,
+            "precision_at_iou50": 0.5945945945945946,
+            "matched_objects": 22,
+            "ground_truth_objects": 65,
+            "predicted_objects": 37
+          },
+          "Pop tab": {
+            "matched_mean_iou": 0.7862481595733388,
+            "gt_mean_iou": 0.15724963191466776,
+            "recall_at_iou50": 0.2,
+            "precision_at_iou50": 0.5,
+            "matched_objects": 2,
+            "ground_truth_objects": 10,
+            "predicted_objects": 4
+          },
+          "Straw": {
+            "matched_mean_iou": 0.7894065240395287,
+            "gt_mean_iou": 0.24668953876235275,
+            "recall_at_iou50": 0.3125,
+            "precision_at_iou50": 0.4166666666666667,
+            "matched_objects": 5,
+            "ground_truth_objects": 16,
+            "predicted_objects": 12
+          }
+        }
+      }
+    }
+  },
+  "split_statistics": {
+    "segm": {
+      "matched_mean_iou": {
+        "mean": 0.8482925182027546,
+        "std": 0.019892560954766533,
+        "valid_splits": 10
+      },
+      "gt_mean_iou": {
+        "mean": 0.32725329603562847,
+        "std": 0.09645335737138018,
+        "valid_splits": 10
+      },
+      "recall_at_iou50": {
+        "mean": 0.38373479554457474,
+        "std": 0.11149781447474526,
+        "valid_splits": 10
+      },
+      "precision_at_iou50": {
+        "mean": 0.3978399691852243,
+        "std": 0.0753406462243152,
+        "valid_splits": 10
+      }
+    },
+    "bbox": {
+      "matched_mean_iou": {
+        "mean": 0.8393460610698955,
+        "std": 0.023026313936584514,
+        "valid_splits": 10
+      },
+      "gt_mean_iou": {
+        "mean": 0.3293594789804554,
+        "std": 0.0961810515178254,
+        "valid_splits": 10
+      },
+      "recall_at_iou50": {
+        "mean": 0.3898958813362084,
+        "std": 0.11156938732207924,
+        "valid_splits": 10
+      },
+      "precision_at_iou50": {
+        "mean": 0.4046813884015785,
+        "std": 0.07276315790897368,
+        "valid_splits": 10
+      }
+    }
+  }
+}

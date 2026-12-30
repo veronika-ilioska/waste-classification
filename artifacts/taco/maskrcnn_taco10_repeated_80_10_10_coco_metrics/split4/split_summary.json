@@ -1,0 +1,24 @@
+{
+  "train_images": 1200,
+  "val_images": 150,
+  "test_images": 150,
+  "classes": [
+    "background",
+    "Bottle",
+    "Bottle cap",
+    "Can",
+    "Cigarette",
+    "Cup",
+    "Lid",
+    "Other Litter",
+    "Plastic bag + wrapper",
+    "Pop tab",
+    "Straw"
+  ],
+  "usable_train_images": 1198,
+  "usable_val_images": 149,
+  "usable_test_images": 149,
+  "skipped_invalid_train_masks": 2,
+  "skipped_invalid_val_masks": 1,
+  "skipped_invalid_test_masks": 1
+}

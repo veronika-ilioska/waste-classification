@@ -6,7 +6,7 @@ import math
 import random
 from collections import defaultdict
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 import numpy as np
@@ -2076,7 +2076,13 @@ def run_training_split(
     best_val_loss = math.inf
     patience_counter = 0
 
-    from training_recovery import atomic_save, capture_rng, restore_rng
+    from training_recovery import (
+        atomic_save,
+        capture_rng,
+        normalize_training_signature,
+        restore_rng,
+        training_config_signature,
+    )
     state_path = output_dir / "last_training.pth"
     signature = {
         "classes": class_names,
@@ -2085,7 +2091,7 @@ def run_training_split(
         "test_ids": [int(r["id"]) for r in test_records],
         "epochs": args.epochs, "batch_size": args.batch_size,
         "learning_rate": args.learning_rate, "patience": args.patience,
-        "config": repr(config),
+        "config": training_config_signature(config),
     }
     start_epoch = 1
     validation_root = output_dir / "validation_metrics"
@@ -2093,7 +2099,7 @@ def run_training_split(
     if args.resume_training and state_path.is_file():
         # This file is produced by this script and contains Python/NumPy RNG state.
         state = torch.load(state_path, map_location="cpu", weights_only=False)
-        if state["signature"] != signature:
+        if normalize_training_signature(state["signature"]) != signature:
             raise ValueError("Training settings or split IDs changed; refusing to resume this checkpoint.")
         model.load_state_dict(state["model"])
         optimizer.load_state_dict(state["optimizer"])
@@ -2101,7 +2107,7 @@ def run_training_split(
         history = state["history"]
         best_val_ap, best_val_loss = state["best_val_ap"], state["best_val_loss"]
         patience_counter = state["patience_counter"]
-        validation_root = Path(state["validation_root"])
+        validation_root = output_dir / PureWindowsPath(state["validation_root"]).name
         start_epoch = state["epoch"] + 1
         stopped = state["stopped"]
         restore_rng(state["rng"])
@@ -2135,7 +2141,7 @@ def run_training_split(
                      "best_val_ap": best_val_ap, "best_val_loss": best_val_loss,
                      "patience_counter": patience_counter, "epoch": epoch,
                      "stopped": stopped, "signature": signature,
-                     "validation_root": str(validation_root), "rng": capture_rng()}, state_path)
+                     "validation_root": validation_root.name, "rng": capture_rng()}, state_path)
 
     if args.resume_training and not state_path.exists():
         save_training_state(0, False)

@@ -1,0 +1,1065 @@
+{
+  "protocol": "repeated_random_80_10_10_splits",
+  "splits": 10,
+  "val_fraction": 0.1,
+  "test_fraction": 0.1,
+  "classes": [
+    "background",
+    "Bottle",
+    "Bottle cap",
+    "Can",
+    "Cigarette",
+    "Cup",
+    "Lid",
+    "Other Litter",
+    "Plastic bag + wrapper",
+    "Pop tab",
+    "Straw"
+  ],
+  "split_summaries": [
+    {
+      "output_dir": "artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split1",
+      "epochs_ran": 35,
+      "best_val_loss": 0.5736988334854444,
+      "best_val_mask_ap": 0.2577072201469672,
+      "test_loss": 0.629649475812912,
+      "coco_metrics": {
+        "segm": {
+          "AP": 0.26322752922432563,
+          "AP50": 0.3700061783966758,
+          "AP75": 0.28292386475635717,
+          "AP_small": 0.07158721652900488,
+          "AP_medium": 0.22681449880364354,
+          "AP_large": 0.3723134059635159,
+          "AR_max1": 0.36303772529788786,
+          "AR_max10": 0.47251850776444265,
+          "AR_max100": 0.4775643631436314,
+          "AR_small": 0.11714285714285716,
+          "AR_medium": 0.3570876144962167,
+          "AR_large": 0.6136858732366997
+        },
+        "bbox": {
+          "AP": 0.2676452621521364,
+          "AP50": 0.37658274970226147,
+          "AP75": 0.31008275859431106,
+          "AP_small": 0.09101760657514882,
+          "AP_medium": 0.2617022453317469,
+          "AP_large": 0.37271469329356277,
+          "AR_max1": 0.3707455444165971,
+          "AR_max10": 0.4853400716108247,
+          "AR_max100": 0.49270735556144196,
+          "AR_small": 0.14257936507936508,
+          "AR_medium": 0.4056220629231382,
+          "AR_large": 0.6122601315002896
+        }
+      },
+      "split": 1,
+      "seed": 42,
+      "split_distribution": {
+        "train": {
+          "images": 1200,
+          "annotations_per_class": {
+            "Bottle": 348,
+            "Bottle cap": 223,
+            "Can": 230,
+            "Cigarette": 496,
+            "Cup": 142,
+            "Lid": 65,
+            "Other Litter": 1345,
+            "Plastic bag + wrapper": 672,
+            "Pop tab": 89,
+            "Straw": 134
+          }
+        },
+        "val": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 50,
+            "Bottle cap": 36,
+            "Can": 24,
+            "Cigarette": 31,
+            "Cup": 29,
+            "Lid": 14,
+            "Other Litter": 214,
+            "Plastic bag + wrapper": 97,
+            "Pop tab": 4,
+            "Straw": 20
+          }
+        },
+        "test": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 41,
+            "Bottle cap": 30,
+            "Can": 19,
+            "Cigarette": 140,
+            "Cup": 21,
+            "Lid": 8,
+            "Other Litter": 168,
+            "Plastic bag + wrapper": 81,
+            "Pop tab": 6,
+            "Straw": 7
+          }
+        }
+      }
+    },
+    {
+      "output_dir": "artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split2",
+      "epochs_ran": 25,
+      "best_val_loss": 0.5836314469575882,
+      "best_val_mask_ap": 0.2941061959211403,
+      "test_loss": 0.5349346799651782,
+      "coco_metrics": {
+        "segm": {
+          "AP": 0.3383756874074138,
+          "AP50": 0.48221006724482796,
+          "AP75": 0.3471814763026688,
+          "AP_small": 0.056266340919806264,
+          "AP_medium": 0.19630426402854165,
+          "AP_large": 0.5087435940458215,
+          "AR_max1": 0.3837707921165899,
+          "AR_max10": 0.48716397377949894,
+          "AR_max100": 0.4910855424069499,
+          "AR_small": 0.09480392156862745,
+          "AR_medium": 0.31278768495186404,
+          "AR_large": 0.6647974609553424
+        },
+        "bbox": {
+          "AP": 0.34053428491969573,
+          "AP50": 0.48919216895855994,
+          "AP75": 0.3610146683502194,
+          "AP_small": 0.0805602324938376,
+          "AP_medium": 0.19570793115462515,
+          "AP_large": 0.4803580373899205,
+          "AR_max1": 0.37595439783101947,
+          "AR_max10": 0.4814881569058946,
+          "AR_max100": 0.48647975354455,
+          "AR_small": 0.12818627450980394,
+          "AR_medium": 0.30822840905579385,
+          "AR_large": 0.6230467275271359
+        }
+      },
+      "split": 2,
+      "seed": 43,
+      "split_distribution": {
+        "train": {
+          "images": 1200,
+          "annotations_per_class": {
+            "Bottle": 351,
+            "Bottle cap": 225,
+            "Can": 223,
+            "Cigarette": 574,
+            "Cup": 145,
+            "Lid": 62,
+            "Other Litter": 1367,
+            "Plastic bag + wrapper": 682,
+            "Pop tab": 80,
+            "Straw": 127
+          }
+        },
+        "val": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 50,
+            "Bottle cap": 39,
+            "Can": 31,
+            "Cigarette": 52,
+            "Cup": 26,
+            "Lid": 15,
+            "Other Litter": 190,
+            "Plastic bag + wrapper": 86,
+            "Pop tab": 12,
+            "Straw": 26
+          }
+        },
+        "test": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 38,
+            "Bottle cap": 25,
+            "Can": 19,
+            "Cigarette": 41,
+            "Cup": 21,
+            "Lid": 10,
+            "Other Litter": 170,
+            "Plastic bag + wrapper": 82,
+            "Pop tab": 7,
+            "Straw": 8
+          }
+        }
+      }
+    },
+    {
+      "output_dir": "artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split3",
+      "epochs_ran": 21,
+      "best_val_loss": 0.622861188352108,
+      "best_val_mask_ap": 0.30043403954127956,
+      "test_loss": 0.6496583585937817,
+      "coco_metrics": {
+        "segm": {
+          "AP": 0.26151994415858504,
+          "AP50": 0.37420840816587997,
+          "AP75": 0.2818382696912799,
+          "AP_small": 0.02108926582068922,
+          "AP_medium": 0.18905986935997615,
+          "AP_large": 0.3154335253967317,
+          "AR_max1": 0.28562790851230035,
+          "AR_max10": 0.42017158962732604,
+          "AR_max100": 0.4259994822924897,
+          "AR_small": 0.030398671096345517,
+          "AR_medium": 0.29763843843843846,
+          "AR_large": 0.5284793558430362
+        },
+        "bbox": {
+          "AP": 0.2500438598722471,
+          "AP50": 0.3790953229200042,
+          "AP75": 0.2855517763964472,
+          "AP_small": 0.029862957800408346,
+          "AP_medium": 0.20775236520218487,
+          "AP_large": 0.2966113019923234,
+          "AR_max1": 0.2741293590738288,
+          "AR_max10": 0.408481230869166,
+          "AR_max100": 0.4160166971668683,
+          "AR_small": 0.043604651162790706,
+          "AR_medium": 0.3251839339339339,
+          "AR_large": 0.5012927160964196
+        }
+      },
+      "split": 3,
+      "seed": 44,
+      "split_distribution": {
+        "train": {
+          "images": 1200,
+          "annotations_per_class": {
+            "Bottle": 340,
+            "Bottle cap": 235,
+            "Can": 212,
+            "Cigarette": 490,
+            "Cup": 152,
+            "Lid": 63,
+            "Other Litter": 1244,
+            "Plastic bag + wrapper": 672,
+            "Pop tab": 78,
+            "Straw": 135
+          }
+        },
+        "val": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 52,
+            "Bottle cap": 28,
+            "Can": 31,
+            "Cigarette": 53,
+            "Cup": 20,
+            "Lid": 9,
+            "Other Litter": 184,
+            "Plastic bag + wrapper": 81,
+            "Pop tab": 16,
+            "Straw": 10
+          }
+        },
+        "test": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 47,
+            "Bottle cap": 26,
+            "Can": 30,
+            "Cigarette": 124,
+            "Cup": 20,
+            "Lid": 15,
+            "Other Litter": 299,
+            "Plastic bag + wrapper": 97,
+            "Pop tab": 5,
+            "Straw": 16
+          }
+        }
+      }
+    },
+    {
+      "output_dir": "artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split4",
+      "epochs_ran": 22,
+      "best_val_loss": 0.5861757655938467,
+      "best_val_mask_ap": 0.24648033885967813,
+      "test_loss": 0.6060934621095657,
+      "coco_metrics": {
+        "segm": {
+          "AP": 0.28852987442610717,
+          "AP50": 0.4208301768718478,
+          "AP75": 0.3083888810293115,
+          "AP_small": 0.03919081455825793,
+          "AP_medium": 0.19419771127825042,
+          "AP_large": 0.3520130998161328,
+          "AR_max1": 0.3341076875888857,
+          "AR_max10": 0.4773646350081211,
+          "AR_max100": 0.4814231960789522,
+          "AR_small": 0.05646661429693637,
+          "AR_medium": 0.30471048311444654,
+          "AR_large": 0.6244377501318534
+        },
+        "bbox": {
+          "AP": 0.2801395189819305,
+          "AP50": 0.4314976774010738,
+          "AP75": 0.3065188542529181,
+          "AP_small": 0.04522245053619897,
+          "AP_medium": 0.2064172200661024,
+          "AP_large": 0.333515999782874,
+          "AR_max1": 0.3150016076108822,
+          "AR_max10": 0.4695900433941935,
+          "AR_max100": 0.4767650704602346,
+          "AR_small": 0.07486410054988217,
+          "AR_medium": 0.3310609756097561,
+          "AR_large": 0.5948179401138181
+        }
+      },
+      "split": 4,
+      "seed": 45,
+      "split_distribution": {
+        "train": {
+          "images": 1200,
+          "annotations_per_class": {
+            "Bottle": 339,
+            "Bottle cap": 231,
+            "Can": 211,
+            "Cigarette": 501,
+            "Cup": 154,
+            "Lid": 68,
+            "Other Litter": 1408,
+            "Plastic bag + wrapper": 677,
+            "Pop tab": 75,
+            "Straw": 140
+          }
+        },
+        "val": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 45,
+            "Bottle cap": 30,
+            "Can": 29,
+            "Cigarette": 56,
+            "Cup": 16,
+            "Lid": 10,
+            "Other Litter": 156,
+            "Plastic bag + wrapper": 98,
+            "Pop tab": 7,
+            "Straw": 15
+          }
+        },
+        "test": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 55,
+            "Bottle cap": 28,
+            "Can": 33,
+            "Cigarette": 110,
+            "Cup": 22,
+            "Lid": 9,
+            "Other Litter": 163,
+            "Plastic bag + wrapper": 75,
+            "Pop tab": 17,
+            "Straw": 6
+          }
+        }
+      }
+    },
+    {
+      "output_dir": "artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split5",
+      "epochs_ran": 20,
+      "best_val_loss": 0.6408221493164699,
+      "best_val_mask_ap": 0.28104917259138545,
+      "test_loss": 0.6080729222297668,
+      "coco_metrics": {
+        "segm": {
+          "AP": 0.2577060575562568,
+          "AP50": 0.3724183823147278,
+          "AP75": 0.2759719117003277,
+          "AP_small": 0.04919826232063049,
+          "AP_medium": 0.1741775824267072,
+          "AP_large": 0.36888238479372143,
+          "AR_max1": 0.31555713671671115,
+          "AR_max10": 0.4408045500598692,
+          "AR_max100": 0.44263283288815203,
+          "AR_small": 0.07487004548408056,
+          "AR_medium": 0.2877399784772666,
+          "AR_large": 0.594317994369617
+        },
+        "bbox": {
+          "AP": 0.2504412839262431,
+          "AP50": 0.3749296904104615,
+          "AP75": 0.2680621391173643,
+          "AP_small": 0.1209995086471659,
+          "AP_medium": 0.19674193472108903,
+          "AP_large": 0.3383371108658612,
+          "AR_max1": 0.3134994320100703,
+          "AR_max10": 0.45446192932363144,
+          "AR_max100": 0.45822455558625774,
+          "AR_small": 0.1585688758934373,
+          "AR_medium": 0.31495951035781544,
+          "AR_large": 0.5920367322340067
+        }
+      },
+      "split": 5,
+      "seed": 46,
+      "split_distribution": {
+        "train": {
+          "images": 1200,
+          "annotations_per_class": {
+            "Bottle": 346,
+            "Bottle cap": 230,
+            "Can": 209,
+            "Cigarette": 567,
+            "Cup": 158,
+            "Lid": 74,
+            "Other Litter": 1341,
+            "Plastic bag + wrapper": 703,
+            "Pop tab": 78,
+            "Straw": 131
+          }
+        },
+        "val": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 46,
+            "Bottle cap": 31,
+            "Can": 31,
+            "Cigarette": 45,
+            "Cup": 19,
+            "Lid": 4,
+            "Other Litter": 206,
+            "Plastic bag + wrapper": 77,
+            "Pop tab": 10,
+            "Straw": 20
+          }
+        },
+        "test": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 47,
+            "Bottle cap": 28,
+            "Can": 33,
+            "Cigarette": 55,
+            "Cup": 15,
+            "Lid": 9,
+            "Other Litter": 180,
+            "Plastic bag + wrapper": 70,
+            "Pop tab": 11,
+            "Straw": 10
+          }
+        }
+      }
+    },
+    {
+      "output_dir": "artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split6",
+      "epochs_ran": 21,
+      "best_val_loss": 0.6399417016903559,
+      "best_val_mask_ap": 0.29504918374019606,
+      "test_loss": 0.5706437997023265,
+      "coco_metrics": {
+        "segm": {
+          "AP": 0.2572867018156898,
+          "AP50": 0.383883173150539,
+          "AP75": 0.2680276644744405,
+          "AP_small": 0.037974884205159154,
+          "AP_medium": 0.16063751444310465,
+          "AP_large": 0.3110723640227066,
+          "AR_max1": 0.3649691783705215,
+          "AR_max10": 0.4934163460323358,
+          "AR_max100": 0.5021466012777821,
+          "AR_small": 0.07933673469387756,
+          "AR_medium": 0.3895542057402671,
+          "AR_large": 0.6141921488273481
+        },
+        "bbox": {
+          "AP": 0.2572628839945213,
+          "AP50": 0.389401230720623,
+          "AP75": 0.2910419690697681,
+          "AP_small": 0.047616357176483846,
+          "AP_medium": 0.16100036296509784,
+          "AP_large": 0.30158311093536255,
+          "AR_max1": 0.35401109049824275,
+          "AR_max10": 0.4989727555439469,
+          "AR_max100": 0.5072406275828618,
+          "AR_small": 0.0957560296846011,
+          "AR_medium": 0.38061523159988636,
+          "AR_large": 0.6154915414545397
+        }
+      },
+      "split": 6,
+      "seed": 47,
+      "split_distribution": {
+        "train": {
+          "images": 1200,
+          "annotations_per_class": {
+            "Bottle": 328,
+            "Bottle cap": 225,
+            "Can": 219,
+            "Cigarette": 499,
+            "Cup": 150,
+            "Lid": 71,
+            "Other Litter": 1407,
+            "Plastic bag + wrapper": 710,
+            "Pop tab": 79,
+            "Straw": 130
+          }
+        },
+        "val": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 53,
+            "Bottle cap": 25,
+            "Can": 25,
+            "Cigarette": 95,
+            "Cup": 29,
+            "Lid": 10,
+            "Other Litter": 179,
+            "Plastic bag + wrapper": 79,
+            "Pop tab": 14,
+            "Straw": 18
+          }
+        },
+        "test": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 58,
+            "Bottle cap": 39,
+            "Can": 29,
+            "Cigarette": 73,
+            "Cup": 13,
+            "Lid": 6,
+            "Other Litter": 141,
+            "Plastic bag + wrapper": 61,
+            "Pop tab": 6,
+            "Straw": 13
+          }
+        }
+      }
+    },
+    {
+      "output_dir": "artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split7",
+      "epochs_ran": 11,
+      "best_val_loss": 0.521265251612341,
+      "best_val_mask_ap": 0.30579309969851914,
+      "test_loss": 0.6143337092796961,
+      "coco_metrics": {
+        "segm": {
+          "AP": 0.20831718716469544,
+          "AP50": 0.32203553447779215,
+          "AP75": 0.21451179110517044,
+          "AP_small": 0.05333987752712236,
+          "AP_medium": 0.12903654847975987,
+          "AP_large": 0.2582671684472173,
+          "AR_max1": 0.32979825356020526,
+          "AR_max10": 0.43064239309009156,
+          "AR_max100": 0.43337066075738356,
+          "AR_small": 0.08084577114427861,
+          "AR_medium": 0.22490330927126925,
+          "AR_large": 0.5507001360737882
+        },
+        "bbox": {
+          "AP": 0.21908962348190647,
+          "AP50": 0.32382896771490716,
+          "AP75": 0.26246251595218595,
+          "AP_small": 0.0836347986173051,
+          "AP_medium": 0.16339155597807634,
+          "AP_large": 0.2563352255076096,
+          "AR_max1": 0.33908804311384594,
+          "AR_max10": 0.44561471628809096,
+          "AR_max100": 0.4485399820792103,
+          "AR_small": 0.10636105188343994,
+          "AR_medium": 0.2618312452855632,
+          "AR_large": 0.5445050718411987
+        }
+      },
+      "split": 7,
+      "seed": 48,
+      "split_distribution": {
+        "train": {
+          "images": 1200,
+          "annotations_per_class": {
+            "Bottle": 345,
+            "Bottle cap": 238,
+            "Can": 239,
+            "Cigarette": 496,
+            "Cup": 164,
+            "Lid": 72,
+            "Other Litter": 1388,
+            "Plastic bag + wrapper": 671,
+            "Pop tab": 82,
+            "Straw": 143
+          }
+        },
+        "val": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 36,
+            "Bottle cap": 23,
+            "Can": 15,
+            "Cigarette": 48,
+            "Cup": 11,
+            "Lid": 6,
+            "Other Litter": 183,
+            "Plastic bag + wrapper": 105,
+            "Pop tab": 5,
+            "Straw": 10
+          }
+        },
+        "test": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 58,
+            "Bottle cap": 28,
+            "Can": 19,
+            "Cigarette": 123,
+            "Cup": 17,
+            "Lid": 9,
+            "Other Litter": 156,
+            "Plastic bag + wrapper": 74,
+            "Pop tab": 12,
+            "Straw": 8
+          }
+        }
+      }
+    },
+    {
+      "output_dir": "artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split8",
+      "epochs_ran": 17,
+      "best_val_loss": 0.5343389074007671,
+      "best_val_mask_ap": 0.3170737277753639,
+      "test_loss": 0.6575859020153682,
+      "coco_metrics": {
+        "segm": {
+          "AP": 0.21912615169442498,
+          "AP50": 0.3190713698146457,
+          "AP75": 0.22973185984221658,
+          "AP_small": 0.021619728062801404,
+          "AP_medium": 0.12415293796174101,
+          "AP_large": 0.35903088798138455,
+          "AR_max1": 0.26387668236206885,
+          "AR_max10": 0.39211379298102444,
+          "AR_max100": 0.40325729682547423,
+          "AR_small": 0.032959347532116295,
+          "AR_medium": 0.23244598233728667,
+          "AR_large": 0.6222649335747895
+        },
+        "bbox": {
+          "AP": 0.22694990055030623,
+          "AP50": 0.3242354437273844,
+          "AP75": 0.2604540506513458,
+          "AP_small": 0.02905216348846851,
+          "AP_medium": 0.1499024397426518,
+          "AP_large": 0.3754352592055565,
+          "AR_max1": 0.26840350464989843,
+          "AR_max10": 0.3932521632290332,
+          "AR_max100": 0.40498354711056755,
+          "AR_small": 0.04248172329276538,
+          "AR_medium": 0.25542466933771285,
+          "AR_large": 0.621338596350012
+        }
+      },
+      "split": 8,
+      "seed": 49,
+      "split_distribution": {
+        "train": {
+          "images": 1200,
+          "annotations_per_class": {
+            "Bottle": 343,
+            "Bottle cap": 211,
+            "Can": 213,
+            "Cigarette": 535,
+            "Cup": 152,
+            "Lid": 68,
+            "Other Litter": 1349,
+            "Plastic bag + wrapper": 693,
+            "Pop tab": 83,
+            "Straw": 131
+          }
+        },
+        "val": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 42,
+            "Bottle cap": 41,
+            "Can": 17,
+            "Cigarette": 54,
+            "Cup": 19,
+            "Lid": 7,
+            "Other Litter": 164,
+            "Plastic bag + wrapper": 62,
+            "Pop tab": 3,
+            "Straw": 10
+          }
+        },
+        "test": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 54,
+            "Bottle cap": 37,
+            "Can": 43,
+            "Cigarette": 78,
+            "Cup": 21,
+            "Lid": 12,
+            "Other Litter": 214,
+            "Plastic bag + wrapper": 95,
+            "Pop tab": 13,
+            "Straw": 20
+          }
+        }
+      }
+    },
+    {
+      "output_dir": "artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split9",
+      "epochs_ran": 26,
+      "best_val_loss": 0.5647579553723335,
+      "best_val_mask_ap": 0.3250751537170961,
+      "test_loss": 0.6049686957399051,
+      "coco_metrics": {
+        "segm": {
+          "AP": 0.2699254883561674,
+          "AP50": 0.37753836037117455,
+          "AP75": 0.28840632719064163,
+          "AP_small": 0.0575124513275947,
+          "AP_medium": 0.19058854770052253,
+          "AP_large": 0.29792189651729967,
+          "AR_max1": 0.31373087941306094,
+          "AR_max10": 0.43925532049222055,
+          "AR_max100": 0.4514123219066477,
+          "AR_small": 0.09501879699248121,
+          "AR_medium": 0.2780477746654217,
+          "AR_large": 0.5616960656213705
+        },
+        "bbox": {
+          "AP": 0.26582895699439885,
+          "AP50": 0.3714068360871384,
+          "AP75": 0.31245001119101506,
+          "AP_small": 0.0668715455899474,
+          "AP_medium": 0.2042490440989372,
+          "AP_large": 0.2904425533482305,
+          "AR_max1": 0.32067613553771906,
+          "AR_max10": 0.46618474284478695,
+          "AR_max100": 0.47905522172941006,
+          "AR_small": 0.13267543859649122,
+          "AR_medium": 0.3108893557422969,
+          "AR_large": 0.6185830047680176
+        }
+      },
+      "split": 9,
+      "seed": 50,
+      "split_distribution": {
+        "train": {
+          "images": 1200,
+          "annotations_per_class": {
+            "Bottle": 353,
+            "Bottle cap": 230,
+            "Can": 212,
+            "Cigarette": 541,
+            "Cup": 153,
+            "Lid": 73,
+            "Other Litter": 1351,
+            "Plastic bag + wrapper": 718,
+            "Pop tab": 83,
+            "Straw": 139
+          }
+        },
+        "val": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 43,
+            "Bottle cap": 22,
+            "Can": 19,
+            "Cigarette": 77,
+            "Cup": 21,
+            "Lid": 8,
+            "Other Litter": 174,
+            "Plastic bag + wrapper": 62,
+            "Pop tab": 7,
+            "Straw": 16
+          }
+        },
+        "test": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 43,
+            "Bottle cap": 37,
+            "Can": 42,
+            "Cigarette": 49,
+            "Cup": 18,
+            "Lid": 6,
+            "Other Litter": 202,
+            "Plastic bag + wrapper": 70,
+            "Pop tab": 9,
+            "Straw": 6
+          }
+        }
+      }
+    },
+    {
+      "output_dir": "artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split10",
+      "epochs_ran": 25,
+      "best_val_loss": 0.6576923305118406,
+      "best_val_mask_ap": 0.2715107946546054,
+      "test_loss": 0.6159960922598838,
+      "coco_metrics": {
+        "segm": {
+          "AP": 0.28813839945576536,
+          "AP50": 0.4087738729893302,
+          "AP75": 0.3027679954240936,
+          "AP_small": 0.055533663556557006,
+          "AP_medium": 0.16374394644170354,
+          "AP_large": 0.33506603646229416,
+          "AR_max1": 0.3367621973295652,
+          "AR_max10": 0.4399788057604219,
+          "AR_max100": 0.44871818432732113,
+          "AR_small": 0.07248803827751196,
+          "AR_medium": 0.2920613107487412,
+          "AR_large": 0.5795249530550339
+        },
+        "bbox": {
+          "AP": 0.2941367347312679,
+          "AP50": 0.4138366042678561,
+          "AP75": 0.30881043277998477,
+          "AP_small": 0.04896734275555782,
+          "AP_medium": 0.19395309714966552,
+          "AP_large": 0.32906804097707165,
+          "AR_max1": 0.3466559237679968,
+          "AR_max10": 0.465048365665746,
+          "AR_max100": 0.4735613650316305,
+          "AR_small": 0.07567783094098883,
+          "AR_medium": 0.3397292712643102,
+          "AR_large": 0.6272321182356573
+        }
+      },
+      "split": 10,
+      "seed": 51,
+      "split_distribution": {
+        "train": {
+          "images": 1200,
+          "annotations_per_class": {
+            "Bottle": 342,
+            "Bottle cap": 234,
+            "Can": 230,
+            "Cigarette": 485,
+            "Cup": 141,
+            "Lid": 64,
+            "Other Litter": 1370,
+            "Plastic bag + wrapper": 686,
+            "Pop tab": 86,
+            "Straw": 131
+          }
+        },
+        "val": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 51,
+            "Bottle cap": 29,
+            "Can": 19,
+            "Cigarette": 113,
+            "Cup": 28,
+            "Lid": 9,
+            "Other Litter": 191,
+            "Plastic bag + wrapper": 69,
+            "Pop tab": 6,
+            "Straw": 15
+          }
+        },
+        "test": {
+          "images": 150,
+          "annotations_per_class": {
+            "Bottle": 46,
+            "Bottle cap": 26,
+            "Can": 24,
+            "Cigarette": 69,
+            "Cup": 23,
+            "Lid": 14,
+            "Other Litter": 166,
+            "Plastic bag + wrapper": 95,
+            "Pop tab": 7,
+            "Straw": 15
+          }
+        }
+      }
+    }
+  ],
+  "average_coco_metrics": {
+    "segm": {
+      "AP": 0.26521530212594313,
+      "AP50": 0.38309755237974413,
+      "AP75": 0.2799750041516508,
+      "AP_large": 0.3478744363446825,
+      "AP_medium": 0.17487134209239502,
+      "AP_small": 0.04633125048276234,
+      "AR_large": 0.595409667168888,
+      "AR_max1": 0.3291238441267797,
+      "AR_max10": 0.4493429914595353,
+      "AR_max100": 0.4557610481904784,
+      "AR_medium": 0.29769767822412185,
+      "AR_small": 0.07343307982291127
+    },
+    "bbox": {
+      "AP": 0.26520723096046533,
+      "AP50": 0.387400669191027,
+      "AP75": 0.29664491763555595,
+      "AP_large": 0.33744013332983724,
+      "AP_medium": 0.1940818196410177,
+      "AP_small": 0.06438049636805224,
+      "AR_large": 0.5950604580121095,
+      "AR_max1": 0.3278165038510101,
+      "AR_max10": 0.45684341756753144,
+      "AR_max100": 0.46435741758530336,
+      "AR_medium": 0.32335446651102073,
+      "AR_small": 0.10007553415935655
+    }
+  },
+  "coco_metric_stats": {
+    "segm": {
+      "AP": {
+        "mean": 0.26521530212594313,
+        "std": 0.03642668305229867,
+        "ci95": 0.022577492065862365,
+        "n": 10
+      },
+      "AP50": {
+        "mean": 0.3830975523797441,
+        "std": 0.04729365064829652,
+        "ci95": 0.029312908362931506,
+        "n": 10
+      },
+      "AP75": {
+        "mean": 0.2799750041516508,
+        "std": 0.037852642622967766,
+        "ci95": 0.02346131096440988,
+        "n": 10
+      },
+      "AP_large": {
+        "mean": 0.3478744363446826,
+        "std": 0.06679542317581015,
+        "ci95": 0.041400232204030094,
+        "n": 10
+      },
+      "AP_medium": {
+        "mean": 0.17487134209239502,
+        "std": 0.031586568849174865,
+        "ci95": 0.019577558202490755,
+        "n": 10
+      },
+      "AP_small": {
+        "mean": 0.04633125048276234,
+        "std": 0.01623523576843424,
+        "ci95": 0.010062703382104896,
+        "n": 10
+      },
+      "AR_large": {
+        "mean": 0.595409667168888,
+        "std": 0.04073496144110559,
+        "ci95": 0.025247790676393593,
+        "n": 10
+      },
+      "AR_max1": {
+        "mean": 0.32912384412677975,
+        "std": 0.03662884967569398,
+        "ci95": 0.02270279623723412,
+        "n": 10
+      },
+      "AR_max10": {
+        "mean": 0.4493429914595352,
+        "std": 0.03237526942611511,
+        "ci95": 0.020066399884634684,
+        "n": 10
+      },
+      "AR_max100": {
+        "mean": 0.4557610481904783,
+        "std": 0.03147831238289195,
+        "ci95": 0.01951046014953129,
+        "n": 10
+      },
+      "AR_medium": {
+        "mean": 0.29769767822412185,
+        "std": 0.0497946053775322,
+        "ci95": 0.030863016163724978,
+        "n": 10
+      },
+      "AR_small": {
+        "mean": 0.07343307982291127,
+        "std": 0.02729245743533426,
+        "ci95": 0.016916040374015364,
+        "n": 10
+      }
+    },
+    "bbox": {
+      "AP": {
+        "mean": 0.26520723096046533,
+        "std": 0.03470817342814033,
+        "ci95": 0.021512348765583354,
+        "n": 10
+      },
+      "AP50": {
+        "mean": 0.387400669191027,
+        "std": 0.0490322542053354,
+        "ci95": 0.030390506011840922,
+        "n": 10
+      },
+      "AP75": {
+        "mean": 0.29664491763555595,
+        "std": 0.030311305597021537,
+        "ci95": 0.0187871418498396,
+        "n": 10
+      },
+      "AP_large": {
+        "mean": 0.33744013332983724,
+        "std": 0.06230680800629141,
+        "ci95": 0.03861815969880034,
+        "n": 10
+      },
+      "AP_medium": {
+        "mean": 0.1940818196410177,
+        "std": 0.03164520330764509,
+        "ci95": 0.019613900216365502,
+        "n": 10
+      },
+      "AP_small": {
+        "mean": 0.06438049636805222,
+        "std": 0.02958819113939141,
+        "ci95": 0.01833895086559833,
+        "n": 10
+      },
+      "AR_large": {
+        "mean": 0.5950604580121095,
+        "std": 0.041005140503489156,
+        "ci95": 0.025415249394184866,
+        "n": 10
+      },
+      "AR_max1": {
+        "mean": 0.32781650385101013,
+        "std": 0.03675850019653001,
+        "ci95": 0.022783154462585237,
+        "n": 10
+      },
+      "AR_max10": {
+        "mean": 0.45684341756753144,
+        "std": 0.033376414722433245,
+        "ci95": 0.020686916168040064,
+        "n": 10
+      },
+      "AR_max100": {
+        "mean": 0.46435741758530324,
+        "std": 0.03289150411136286,
+        "ci95": 0.020386365457497037,
+        "n": 10
+      },
+      "AR_medium": {
+        "mean": 0.32335446651102073,
+        "std": 0.04622630334155724,
+        "ci95": 0.028651359648357976,
+        "n": 10
+      },
+      "AR_small": {
+        "mean": 0.10007553415935658,
+        "std": 0.040655807290457556,
+        "ci95": 0.02519873042554203,
+        "n": 10
+      }
+    }
+  },
+  "average_mask_ap": 0.26521530212594313,
+  "average_bbox_ap": 0.26520723096046533,
+  "mask_ap_ci95": 0.022577492065862365,
+  "bbox_ap_ci95": 0.021512348765583354
+}
