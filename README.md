@@ -371,6 +371,31 @@ cosine decay. This requires `pycocotools`, which is included in
 
 ### TACO Mask R-CNN Repeated-Split Results
 
+#### Paper Draft and Run Artifacts
+
+[Read the paper draft](demo_paper.md).
+
+| TACO-10 split strategy | Per-split metrics | Aggregate results |
+|---|---|---|
+| Random 80/10/10 | [Run directory](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics) | [COCO](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/cross_validation_summary.json) · [Paper-style scores](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/paper_score_summary.json) |
+| Stratified 80/10/10 | [Run directory](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics) | [COCO](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/cross_validation_summary.json) · [Paper-style scores](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/paper_score_summary.json) · [Instance IoU](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/iou_summary.json) |
+
+Each split manifest lists the TACO image IDs assigned to training, validation,
+and test and records the seed used to assign them.
+
+| Split | Random manifest | Stratified manifest |
+|---|---|---|
+| 1 | [Random split 1](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split1/split_manifest.json) | [Stratified split 1](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/split1/split_manifest.json) |
+| 2 | [Random split 2](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split2/split_manifest.json) | [Stratified split 2](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/split2/split_manifest.json) |
+| 3 | [Random split 3](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split3/split_manifest.json) | [Stratified split 3](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/split3/split_manifest.json) |
+| 4 | [Random split 4](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split4/split_manifest.json) | [Stratified split 4](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/split4/split_manifest.json) |
+| 5 | [Random split 5](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split5/split_manifest.json) | [Stratified split 5](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/split5/split_manifest.json) |
+| 6 | [Random split 6](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split6/split_manifest.json) | [Stratified split 6](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/split6/split_manifest.json) |
+| 7 | [Random split 7](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split7/split_manifest.json) | [Stratified split 7](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/split7/split_manifest.json) |
+| 8 | [Random split 8](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split8/split_manifest.json) | [Stratified split 8](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/split8/split_manifest.json) |
+| 9 | [Random split 9](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split9/split_manifest.json) | [Stratified split 9](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/split9/split_manifest.json) |
+| 10 | [Random split 10](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics/split10/split_manifest.json) | [Stratified split 10](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics/split10/split_manifest.json) |
+
 #### Segmentation Examples
 
 Examples from the stratified run's split-1 test set. Each image shows the
@@ -444,12 +469,6 @@ Use `--split-strategy random` to reproduce the earlier repeated random split
 behavior.
 
 #### COCO-Style Evaluation
-
-The corrected full-dataset 80/10/10 runs are saved under
-[`artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics`](artifacts/taco/maskrcnn_taco10_repeated_80_10_10_coco_metrics)
-for plain random splits and
-[`artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics`](artifacts/taco/maskrcnn_taco10_stratified_80_10_10_coco_metrics)
-for dominant-class stratified splits.
 
 | Split strategy | Splits | Mask AP | Bbox AP | Notes |
 |---|---:|---:|---:|---|
