@@ -371,9 +371,7 @@ cosine decay. This requires `pycocotools`, which is included in
 
 ### TACO Mask R-CNN Repeated-Split Results
 
-#### Paper Draft and Run Artifacts
-
-[Read the paper draft](demo_paper.md).
+#### TACO-10 Run Artifacts
 
 | TACO-10 split strategy | Per-split metrics | Aggregate results |
 |---|---|---|
